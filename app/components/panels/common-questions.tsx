@@ -1,5 +1,9 @@
+"use client";
+
+import { useState } from "react";
 import { getDictionary } from "@/lib/get-dictionary";
-import Box from "../ui/box";
+import parse from "html-react-parser";
+import { Eyebrow } from "../ui/atoms";
 
 interface CommonQuestion {
   question: string;
@@ -13,20 +17,46 @@ const CommonQuestions = ({
     ReturnType<typeof getDictionary>
   >["main"]["common-questions"];
 }) => {
-  const questions = dictionary.questions;
+  const [open, setOpen] = useState<number>(0);
+  const questions: CommonQuestion[] = dictionary.questions;
+
   return (
-    <div className="text-md lg:text-lg flex flex-col gap-2 md:gap-5">
-      <h2 className="text-3xl text-center">{dictionary.title}</h2>
-      <div className="h-full flex flex-col md:grid grid-rows-1 grid-cols-3 gap-10">
-        {questions.map((offer: CommonQuestion) => (
-          <Box
-            key={Math.random()}
-            title={offer.question}
-            description={offer.answer}
-          />
+    <section id="common-questions" className="faq">
+      <div className="section-head">
+        <Eyebrow num="06">{dictionary.eyebrow ?? dictionary.title}</Eyebrow>
+        <h2
+          className="h-display"
+          dangerouslySetInnerHTML={{
+            __html: dictionary.headline ?? dictionary.title,
+          }}
+        />
+      </div>
+      <div className="faq-list">
+        {questions.map((f, i) => (
+          <div
+            key={i}
+            className={`faq-item ${open === i ? "is-open" : ""}`}
+          >
+            <button
+              className="faq-q"
+              onClick={() => setOpen(open === i ? -1 : i)}
+              aria-expanded={open === i}
+            >
+              <span className="faq-q-num">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="faq-q-text">{f.question}</span>
+              <span className="faq-q-icon" aria-hidden="true">
+                {open === i ? "–" : "+"}
+              </span>
+            </button>
+            <div className="faq-a">
+              <div className="faq-a-inner">{parse(f.answer)}</div>
+            </div>
+          </div>
         ))}
       </div>
-    </div>
+    </section>
   );
 };
 

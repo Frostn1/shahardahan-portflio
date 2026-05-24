@@ -1,8 +1,12 @@
-import { BlurFade } from "@/components/magicui/blur-fade";
-import Panel from "../panels/panel";
+import Home from "../panels/home";
+import About from "../panels/about";
+import Offer from "../panels/offer";
+import How from "../panels/how";
+import Testimonials from "../panels/testemonials";
+import CommonQuestions from "../panels/common-questions";
+import Contact from "../panels/contact";
 import Footer from "./footer";
 import { getDictionary } from "../../lib/get-dictionary";
-import { panels } from "./panels";
 
 export const Main = ({
   dictionary,
@@ -10,22 +14,15 @@ export const Main = ({
   dictionary: Awaited<ReturnType<typeof getDictionary>>["main"];
 }) => {
   return (
-    <div className="h-full w-full ">
-      <div className={"h-screen no-scrollbar scroll-auto"}>
-        {panels.map(({ El, id }, idx) => (
-          <Panel key={id} id={id} className="z-10">
-            <BlurFade
-              className="relative h-[100%]"
-              key={id}
-              delay={idx * 0.01}
-              inView
-            >
-              <El dictionary={dictionary[id as keyof typeof dictionary]} />
-            </BlurFade>
-          </Panel>
-        ))}
-        <Footer dictionary={dictionary["footer"]} />
-      </div>
-    </div>
+    <>
+      <Home dictionary={dictionary.home} />
+      <About dictionary={dictionary.about} />
+      <Offer dictionary={dictionary.offer} />
+      <How dictionary={dictionary.how} />
+      <Testimonials dictionary={dictionary.testimonials} />
+      <CommonQuestions dictionary={dictionary["common-questions"]} />
+      <Contact dictionary={dictionary.contact} />
+      <Footer dictionary={dictionary.footer} />
+    </>
   );
 };

@@ -1,28 +1,22 @@
-import FacebookLogo from "@/[lang]/assets/facebook.png";
-import InstagramLogo from "@/[lang]/assets/instagram.png";
-import WhatsappLogo from "@/[lang]/assets/whatsapp.png";
-import LinkedinLogo from "@/[lang]/assets/linkedin.svg";
-import { PhoneCallIcon } from "lucide-react";
-import { Button } from "../ui/button";
-import { getDictionary } from "@/lib/get-dictionary";
-import React from "react";
-import { Card, CardContent } from "../ui/card";
+"use client";
 
-const socials = [
+import { FormEvent, useState } from "react";
+import { useParams, useRouter } from "next/navigation";
+import { getDictionary } from "@/lib/get-dictionary";
+import { Eyebrow, ArrowForward } from "../ui/atoms";
+
+const SOCIALS = [
   {
-    text: "instagram",
-    url: "https://www.instagram.com/coachshahar/",
-    logo: InstagramLogo,
+    key: "instagram",
+    url: "https://www.instagram.com/coachdahan_/",
   },
   {
-    text: "facebook",
+    key: "linkedin",
+    url: "https://www.linkedin.com/company/shahar-dahan-results-driven-coaching/?viewAsMember=true",
+  },
+  {
+    key: "facebook",
     url: "https://www.facebook.com/profile.php?id=100087787164428",
-    logo: FacebookLogo,
-  },
-  {
-    text: "linkedin",
-    url: "https://www.linkedin.com/company/108040060",
-    logo: LinkedinLogo,
   },
 ];
 
@@ -31,67 +25,125 @@ const Contact = ({
 }: {
   dictionary: Awaited<ReturnType<typeof getDictionary>>["main"]["contact"];
 }) => {
-  const contacts = [
-    {
-      logo: <img src={WhatsappLogo.src} className="h-5 sm:h-7" />,
-      button: (
-        <Button asChild variant={"link"}>
-          <a
-            href={`https://wa.me/+972525216872?text=${dictionary.whatsappText}`}
-          >
-            <div>{dictionary.socials.whatsapp}</div>
-          </a>
-        </Button>
-      ),
-    },
-    {
-      logo: <PhoneCallIcon className="!h-5 !sm:h-7" />,
-      button: (
-        <Button asChild variant={"ghost"}>
-          <a href="tel:+972525216872">
-            <div dir="ltr">+97252-5216872</div>
-          </a>
-        </Button>
-      ),
-    },
-  ];
+  const router = useRouter();
+  const params = useParams<{ lang: string }>();
+  const lang = params?.lang ?? "he";
+  const form = dictionary.form;
+
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [goal, setGoal] = useState("");
+  const [notes, setNotes] = useState("");
+
+  const onSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    const qs = new URLSearchParams({ name, phone, goal, notes });
+    router.push(`/${lang}/book?${qs.toString()}`);
+  };
+
   return (
-    <div className="p-5 pt-0 flex flex-col items-center gap-3">
-      <h2 className="text-3xl text-center">{dictionary.callToAction}</h2>
-      <div className="flex flex-row gap-5 w-[90%] md:w-xl">
-        {contacts.map(({ logo, button }) => (
-          <Card key={Math.random()} className="bg-accent w-[50%]">
-            <CardContent className="text-xs sm:text-md md:text-xl p-2 flex flex-row items-center justify-center">
-              {logo}
-              {button}
-            </CardContent>
-          </Card>
-        ))}
-      </div>
-      <Card key={Math.random()} className="bg-accent w-[90%] md:w-xl">
-        <CardContent className="h-fit p-5 flex flex-col gap-5 items-center">
-          <h2 className="text-lg md:text-xl text-center">
-            {dictionary.socials.title}
+    <section id="contact" className="contact">
+      <div className="contact-inner">
+        <div className="contact-copy">
+          <Eyebrow num="07">{dictionary.callToAction}</Eyebrow>
+          <h2 className="display contact-display">
+            <span className="display-line">{dictionary.headline1}</span>
+            <span className="display-line italic">{dictionary.headline2}</span>
+            <span className="display-line">
+              <span className="display-mark">{dictionary.headline3}</span>
+            </span>
           </h2>
-          <div className="grid grid-cols-3 gap-10 ">
-            {socials.map(({ text, url, logo }) => (
-              <Button key={Math.random()} asChild variant="link">
-                <a rel="noreferrer" target="_blank" href={url}>
-                  <div className="text-xs sm:text-md md:text-xl flex gap-1 sm:gap-2 justify-center items-center">
-                    <img src={logo.src} className="h-5 sm:h-7" />
-                    {
-                      dictionary.socials[
-                        text as keyof typeof dictionary.socials
-                      ]
-                    }
-                  </div>
-                </a>
-              </Button>
-            ))}
+          {dictionary.lede && <p className="contact-lede">{dictionary.lede}</p>}
+          <div className="contact-direct">
+            <a
+              className="contact-pill"
+              href={`https://wa.me/+972525216872?text=${encodeURIComponent(
+                dictionary.whatsappText,
+              )}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span className="contact-pill-icon" aria-hidden="true" />
+              {dictionary.socials.whatsapp}
+            </a>
+            <a className="contact-pill ghost" href="tel:+972525216872" dir="ltr">
+              052-521-6872
+            </a>
           </div>
-        </CardContent>
-      </Card>
-    </div>
+          <ul className="contact-social">
+            {SOCIALS.map(({ key, url }) => (
+              <li key={key}>
+                <a href={url} target="_blank" rel="noreferrer">
+                  {dictionary.socials[key as keyof typeof dictionary.socials]} ↗
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <form className="contact-form" onSubmit={onSubmit}>
+          <div className="form-row">
+            <label>
+              <span>{form.name}</span>
+              <input
+                type="text"
+                required
+                placeholder={form.namePlaceholder}
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+              />
+            </label>
+          </div>
+          <div className="form-row">
+            <label>
+              <span>{form.phone}</span>
+              <input
+                type="tel"
+                required
+                placeholder={form.phonePlaceholder}
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+              />
+            </label>
+          </div>
+          <div className="form-row">
+            <label>
+              <span>{form.goal}</span>
+              <select
+                required
+                value={goal}
+                onChange={(e) => setGoal(e.target.value)}
+              >
+                <option value="" disabled>
+                  {form.goalPlaceholder}
+                </option>
+                {form.goalOptions.map((o: string) => (
+                  <option key={o} value={o}>
+                    {o}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+          <div className="form-row">
+            <label>
+              <span>{form.notes}</span>
+              <textarea
+                rows={3}
+                placeholder={form.notesPlaceholder}
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+              />
+            </label>
+          </div>
+          <button type="submit" className="cta-primary cta-big form-submit">
+            <span>{form.submit}</span>
+            <ArrowForward />
+          </button>
+          <p className="form-fine">{form.fine}</p>
+        </form>
+      </div>
+    </section>
   );
 };
 

@@ -10,3 +10,12 @@
   [[routes]]
   pattern = "shahardahan.com"
   custom_domain = true
+
+  [env.staging]
+  name = "shahardahan-portflio-staging"
+  workers_dev = true
+  routes = []
+
+  [env.staging.assets]
+  directory = ".open-next/assets"
+  binding = "ASSETS"

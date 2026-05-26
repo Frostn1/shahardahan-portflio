@@ -1,15 +1,14 @@
 {
   "meta": {
     "title": "Shahar Dahan | Results Driven Coaching",
-    "description": "Certified endurance coach, Ironman & MTB racer in Israel and abroad. Personal programs in triathlon and cycling, TrainingPeaks tracking and daily WhatsApp guidance. Free intro call."
+    "description": "Coaching athletes at every level toward success while enjoying the journey"
   },
   "navbar": {
     "home": "Home",
     "offer": "Offer",
     "about": "About",
-    "how": "How it works",
     "common-questions": "FAQ",
-    "contact": "Book a call",
+    "contact": "Contact",
     "testimonials": "Testimonials",
     "title": "Shahar Dahan | Results Driven Coaching",
     "homeAriaLabel": "Home"
@@ -17,45 +16,16 @@
   "main": {
     "home": {
       "name": "Shahar Dahan",
-      "title": "Certified endurance coach",
-      "eyebrow": "Results-driven coaching",
-      "headline1": "Certified endurance coach —",
-      "headline2": "Ironman & MTB racer",
-      "headline3": "in Israel and abroad",
-      "visionDescription": "Personal programs in triathlon, road cycling and MTB. TrainingPeaks + daily WhatsApp guidance — a coach who still swims, rides and runs with you.",
-      "ctaPrimary": "Book a free intro call",
-      "ctaGhost": "What I offer",
-      "tag1": "Ironman · Marathon · Cycling",
-      "tag2": "Training Peaks · WKO5",
-      "stats": [
-        { "value": "23", "sup": "+", "label": "Years of dedication\n& performance" },
-        { "value": "3", "label": "Disciplines —\nSwim · Bike · Run" },
-        { "value": "1:1", "label": "Personal guidance\non WhatsApp" }
-      ],
+      "title": "Triathlon & Fitness Coach",
+      "visionDescription": "Coaching athletes at every level toward success while enjoying the journey",
       "contactTitle": "Connect"
     },
     "about": {
-      "eyebrow": "About",
-      "headline": "What made me leave a <em>23-year career in tech</em>, and start over?",
-      "paragraphs": [
-        "After more than 23 years in tech, I chose to make a change — and put training and a healthy lifestyle at the center of my life. Today I coach athletes of all levels, and they all find with me a <strong>professional, precise and attentive home.</strong>",
-        "I'm a certified triathlon and functional training coach, and I work with:"
-      ],
-      "bullets": [
-        "Endurance athletes — Ironman, cycling races, marathons",
-        "Trainees recovering from injury or surgery returning to activity",
-        "Men and women who want to get fit the smart way"
-      ],
-      "kicker": "Want to return to activity, get stronger, or train for a specific goal?<br/><em>I'm here for you.</em>",
-      "cardEyebrow": "Background",
-      "card": "23 years in tech · transitioned to coaching · certified triathlon & functional training coach",
-      "description": "After 23 years in tech, I followed my passion.",
+      "description": "<p>After 23 years in tech, I followed my passion and became a certified <b>Triathlon Instructor</b> and <b>Personal Fitness Coach</b>.\n\nI specialize in <b>performance and rehab coaching</b>—helping athletes prepare for triathlons, Ironman, MTB races, and marathons, as well as guiding people through recovery and strength-building after injury.\n\nMy goal: to help you <b>train smarter, recover stronger, and live better.</b></p>",
       "readmore": "Read more"
     },
     "testimonials": {
       "title": "Testimonials",
-      "eyebrow": "Testimonials",
-      "headline": "What athletes <em>are saying.</em>",
       "testimonials": [
         {
           "name": "Itamar Golan",
@@ -66,7 +36,7 @@
         {
           "name": "Helen Moreh",
           "title": "Mountain Bike Rider",
-          "description": "My name is Helen, a competitive mountain biker for 5 years, age 53.\n\nIn a very short time, Shahar strengthened my natural athletic abilities and taught me there's another, better way to build a solid foundation.\nThanks to him, I have more confidence in my abilities.\nHe has a real talent for discovering his athletes' inner strength — all done calmly and peacefully.",
+          "description": "My name is Helen, a competitive mountain biker for 5 years, age 53.\n\nIn a very short time, Shahar strengthened my natural athletic abilities and taught me there’s another, better way to build a solid foundation.\nThanks to him, I have more confidence in my abilities.\nHe has a real talent for discovering his athletes’ inner strength — all done calmly and peacefully.",
           "src": "https://ik.imagekit.io/seandahan/Shahar%20Images/helen.jpeg?updatedAt=1761330901178"
         },
         {
@@ -84,13 +54,13 @@
         {
           "name": "Avraham",
           "title": "Triathlete",
-          "description": "Shahar is an excellent, professional, and patient coach who is always available and provides quick and caring support. He tailors the training programs precisely to my level and to my complex schedule between work, studies, and life (which is really not simple in my case) – and always with a truly personal approach and a genuine desire to help.",
+          "description": "Shahar is an excellent, professional, and patient coach who is always available and provides quick and caring support. He tailors the training programs precisely to my level and to my complex schedule between work, studies, and life (which is really not simple in my case) – and always with a truly personal approach and a genuine desire to help. I really feel that there is someone who is accompanying me throughout the entire journey.",
           "src": "https://ik.imagekit.io/seandahan/Shahar%20Images/avraham.jpeg?updatedAt=1762376127828"
         },
         {
           "name": "Luba",
           "title": "Professional Cyclist",
-          "description": "Beyond the personalized training program with Shahar, it enabled me to become a competitive cyclist at the age of 46. Through accurate training aimed at improving all aspects of performance and tailored to the type of effort required in each competition, Shahar transformed my cycling entirely.",
+          "description": "Beyond the personalized training program with Shahar, it enabled me to become a competitive cyclist at the age of 46. Through accurate training aimed at improving all aspects of performance and tailored to the type of effort required in each competition, Shahar transformed my cycling entirely. The improvement in fitness, endurance, and the ability to manage a ride – whether in training or competition – was felt after just a few weeks of working together, and the progress continues to this day. The knowledge and experience Shahar brings to the process, along with his continuous availability for questions, considerations, and support, create a strong sense of trust and confidence for the trainee and strengthen the belief in the ability to achieve goals. I highly recommend Shahar to anyone interested in a professional, structured, precise, and goal-oriented training process!",
           "src": "https://ik.imagekit.io/seandahan/Shahar%20Images/luba.jpeg?updatedAt=1762376270972"
         },
         {
@@ -109,60 +79,27 @@
     },
     "offer": {
       "title": "What I Offer",
-      "eyebrow": "What I offer",
-      "headline": "Three ways <em>to work together</em>",
-      "cta": "Tailor this program for me",
       "offers": [
         {
-          "title": "Post-injury rehabilitation",
-          "blurb": "Gradual, safe, and precise return — from rehab to full fitness.",
-          "bullets": [
-            "Improve range of motion, flexibility, and strength",
-            "Gradually build confidence and general fitness",
-            "Custom weekly plan in Training Peaks",
-            "Personal guidance with on-demand WhatsApp support"
-          ]
+          "title": "Post injury rehabilitation program",
+          "description": "<ul><li>Improve range of motion, flexibility, and strength</li><li>Gradually build confidence, return to general fitness</li><li>Customized weekly plan, using Training Peaks software</li><li>Personal guidance throughout the process, with on-demand communication for questions and adjustments</li></ul>"
         },
         {
-          "title": "Cycling / Running program",
-          "blurb": "Aerobic, anaerobic, and explosive power — with technique focus.",
-          "bullets": [
-            "Aerobic, anaerobic, and explosive power work",
-            "Technique, control, and flow sessions",
-            "Custom weekly plan in Training Peaks",
-            "Ongoing WhatsApp contact for questions and tweaks"
-          ]
+          "title": "Cycling or Running training",
+          "description": "<ul><li>Training focused on strength (aerobic, anaerobic, and explosive power)</li><li>Cycling/Running technique workouts</li><li>Customized weekly plan, using Training Peaks software</li><li>Personal guidance throughout the process, with on-demand communication for questions and adjustments</li></ul>"
         },
         {
-          "title": "Personal triathlon coaching",
-          "blurb": "Swim · Bike · Run. Includes open water and transitions.",
-          "bullets": [
-            "Training and strength across all three disciplines",
-            "Open water swim practice and transition drills",
-            "Custom weekly plan in Training Peaks",
-            "Close personal guidance throughout the season"
-          ]
+          "title": "Triathlon Coaching",
+          "description": "<ul><li>Coaching on Tri disciplines (swimming, cycling, and running)</li><li>Open water swimming practice and transition training</li><li>Customized weekly plan, using Training Peaks software</li><li>Personal guidance throughout the process, with on-demand communication for questions and adjustments</li></ul>"
         }
-      ]
-    },
-    "how": {
-      "eyebrow": "How it works",
-      "headline": "Four steps — from intro <em>to the goal.</em>",
-      "steps": [
-        { "k": "A", "t": "Intro call", "d": "A personal call to understand your goal, current state, and schedule." },
-        { "k": "B", "t": "Plan build", "d": "A custom weekly plan in Training Peaks — professional and precise." },
-        { "k": "C", "t": "Execute & analyze", "d": "Workouts, data analysis, and feedback on every meaningful session." },
-        { "k": "D", "t": "Race & goal", "d": "Briefings before, debriefs after, and adjustments along the way." }
       ]
     },
     "common-questions": {
       "title": "Frequently Asked Questions",
-      "eyebrow": "FAQ",
-      "headline": "Answers <em>to what matters.</em>",
       "questions": [
         {
           "question": "How does it work?",
-          "answer": "<ul><li>A personal and professional plan tailored to the athlete's goals</li><li>Workout analysis and constant feedback using advanced technology</li><li>Briefings/debriefings before and after races and important workouts</li><li>On-demand communication and plan adjustments</li></ul>"
+          "answer": "<ul><li>A personal and professional plan tailored to the athlete’s goals</li><li>Workout analysis and constant feedback using advanced technology</li><li>Briefings/debriefings before and after races and important workouts</li><li>On-demand communication and plan adjustments</li></ul>"
         },
         {
           "question": "Who is it for?",
@@ -170,73 +107,29 @@
         },
         {
           "question": "Ready to start?",
-          "answer": "<ul><li>If you are preparing for a triathlon or cycling competition</li><li>Enjoy independent training</li><li>Looking for a coach who will provide personal attention, close guidance, and a professional training plan</li><li>Want to balance family life with your passion for sports</li></ul><p><b>You've come to the right place!</b></p>"
-        },
-        {
-          "question": "Which software will I receive my workouts in?",
-          "answer": "<p>I work with Training Peaks — the professional standard for planning, executing and analyzing workouts. You'll get a weekly plan, notifications, and analysis of every meaningful session.</p>"
-        },
-        {
-          "question": "How much time per day do I need?",
-          "answer": "<p>The plan is built around your real schedule. Most athletes train 4–10 hours per week, split smartly between disciplines.</p>"
+          "answer": "<ul><li>If you are preparing for a triathlon or cycling competition</li><li>Enjoy independent training</li><li>Looking for a coach who will provide personal attention, close guidance, and a professional training plan</li><li>Want to balance family life with your passion for sports</li><b>You’ve come to the right place!</b></ul>"
         }
       ]
     },
     "contact": {
       "callToAction": "Ready to start?",
-      "headline1": "Let's book",
-      "headline2": "an intro",
-      "headline3": "call.",
-      "lede": "Schedule directly on the calendar, or message me on WhatsApp. In the short call we'll understand your goal, current state, and see how to build the way forward.",
       "socials": {
         "title": "Find me on social media!",
         "instagram": "Instagram",
-        "linkedin": "LinkedIn",
         "facebook": "Facebook",
-        "whatsapp": "WhatsApp"
+        "tiktok": "TikTok",
+        "whatsapp": "WhatsApp",
+        "linkedin": "LinkedIn"
       },
-      "whatsappText": "I would like to receive additional information",
-      "form": {
-        "name": "Full name",
-        "namePlaceholder": "Jane Doe",
-        "phone": "Phone",
-        "phonePlaceholder": "050-0000000",
-        "goal": "What's the goal?",
-        "goalPlaceholder": "Pick a track",
-        "goalOptions": [
-          "Triathlon program",
-          "MTB Program",
-          "Rehab & return to activity",
-          "Not sure yet — let's chat"
-        ],
-        "notes": "Notes (optional)",
-        "notesPlaceholder": "A bit about your situation, goal, or upcoming race…",
-        "submit": "Continue to schedule",
-        "fine": "Clicking continue takes you to the calendar to pick an open slot."
-      }
-    },
-    "book": {
-      "title": "Pick a time for an intro call",
-      "subtitle": "Choose a slot that works for you. You'll receive a calendar invite with a link to the call.",
-      "back": "Back",
-      "summaryName": "Name",
-      "summaryPhone": "Phone",
-      "summaryGoal": "Goal",
-      "summaryNotes": "Notes"
+      "whatsappText": "I would like to receive additional information"
     },
     "accessibility": {
       "title": "Accessibility Statement",
       "content": "Shahar Dahan - Results Driven Coaching is committed to providing an accessible website experience for all users. We strive to ensure that our website is usable by people with disabilities and that it meets the Web Content Accessibility Guidelines (WCAG) 2.1 AA standards."
     },
     "footer": {
-      "brand": "Shahar Dahan",
-      "tagline": "Results-driven coaching · Triathlon · Fitness",
-      "about": "About",
-      "offer": "Offer",
-      "faq": "FAQ",
-      "contactLink": "Contact",
       "accessibility": "Accessibility Statement",
-      "text": "© 2025 Shahar Dahan"
+      "text": "© 2025 Shahar Dahan - Results Driven Coaching"
     }
   }
 }

@@ -1,66 +1,36 @@
 import { getDictionary } from "@/lib/get-dictionary";
-import Me from "@/[lang]/assets/me.jpeg";
-import { Eyebrow, PrimaryCTA, GhostCTA, AccentBar } from "../ui/atoms";
-
+import { DotPattern } from "@/components/magicui/dot-pattern";
+import { cn } from "@/lib/utils";
 const Home = ({
   dictionary,
 }: {
   dictionary: Awaited<ReturnType<typeof getDictionary>>["main"]["home"];
 }) => {
-  const stats = dictionary.stats ?? [];
   return (
-    <section id="home" className="hero">
-      <div className="hero-grid">
-        <div className="hero-copy">
-          <Eyebrow num="01">{dictionary.eyebrow}</Eyebrow>
-          <h1 className="display">
-            <span className="display-line">{dictionary.headline1}</span>
-            <span className="display-line italic">{dictionary.headline2}</span>
-            <span className="display-line">
-              <span className="display-mark">{dictionary.headline3}</span>
-            </span>
-          </h1>
-          <p className="lede">{dictionary.visionDescription}</p>
-          <div className="hero-ctas">
-            <PrimaryCTA big>{dictionary.ctaPrimary}</PrimaryCTA>
-            <GhostCTA href="#offer">{dictionary.ctaGhost}</GhostCTA>
-          </div>
-          {stats.length > 0 && (
-            <ul className="hero-stats">
-              {stats.map(
-                (
-                  s: { value: string; sup?: string; label: string },
-                  i: number,
-                ) => (
-                  <li key={i}>
-                    <b>
-                      {s.value}
-                      {s.sup && <sup>{s.sup}</sup>}
-                    </b>
-                    <span style={{ whiteSpace: "pre-line" }}>{s.label}</span>
-                  </li>
-                ),
-              )}
-            </ul>
-          )}
-        </div>
+    <div
+      id={"welcome"}
+      className="h-full flex flex-col p-5 md:p-30 md:pt-20 md:pb-0 justify-center group relative w-full gap-5 md:gap-18 items-center"
+    >
+      <DotPattern
+        width={15}
+        height={15}
+        cx={1}
+        cy={1}
+        cr={1}
+        className={cn(
+          "[mask-image:linear-gradient(to_bottom_right,white,transparent,transparent)] ",
+        )}
+      />
 
-        <div className="hero-art">
-          <img
-            src={Me.src}
-            alt={dictionary.name}
-            className="hero-portrait"
-          />
-          {dictionary.tag1 && (
-            <span className="hero-tag hero-tag-1">{dictionary.tag1}</span>
-          )}
-          {dictionary.tag2 && (
-            <span className="hero-tag hero-tag-2">{dictionary.tag2}</span>
-          )}
-          <AccentBar w={260} rotate={-4} />
-        </div>
+      <div className="text-2xl md:text-4xl lg:text-6xl text-center text-wrap">
+        {dictionary.name}
+        <br />
+        {dictionary.title}
       </div>
-    </section>
+      <div className="text-(--sub-header) text-lg lg:text-2xl text-center w-fit whitespace-pre-line">
+        {dictionary.visionDescription}
+      </div>
+    </div>
   );
 };
 

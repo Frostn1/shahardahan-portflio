@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { getDictionary } from "@/lib/get-dictionary";
 import SiteLogo from "@/[lang]/assets/logo.png";
 import Link from "next/link";
@@ -12,51 +13,39 @@ const Navbar = ({
   dictionary: Awaited<ReturnType<typeof getDictionary>>["navbar"];
 }) => {
   return (
-    <header className="topbar">
-      <div className="topbar-inner">
-        <Link
-          aria-label={dictionary.homeAriaLabel}
-          accessKey="z"
-          href="#home"
-          className="brand"
-        >
-          <span className="brand-mark" aria-hidden="true">
-            <img
-              src={SiteLogo.src}
-              alt=""
-              className="h-7 w-7 object-contain"
-            />
-          </span>
-          <span className="brand-text">
-            <strong>{dictionary.title.split("|")[0]?.trim()}</strong>
-            <span>
-              {dictionary.title.split("|")[1]?.trim() ||
-                dictionary.homeAriaLabel}
-            </span>
-          </span>
-        </Link>
+    <nav
+      className={
+        "fixed z-20 top-0 flex w-full h-[60px] items-center justify-between box-border pr-2 pl-2 lg:pr-10 lg:pl-10 bg-background"
+      }
+    >
+      <Link
+        aria-label={dictionary.homeAriaLabel}
+        accessKey="z"
+        className="flex flex-row items-center gap-2"
+        href="/#home"
+      >
+        <img src={SiteLogo.src} className="h-11" />
+        <h1 className="text-sm sm:grid md:text-md lg:text-xl">
+          {dictionary.title}
+        </h1>
+      </Link>
 
-        <nav className="topnav">
-          {panels
-            .filter(({ id }) => id !== "home" && id !== "contact")
-            .map(({ name, id }: { name: string; id: string }) => (
-              <Link key={id} href={`#${id}`}>
-                {dictionary[name as keyof typeof dictionary]}
-              </Link>
-            ))}
-        </nav>
-
-        <div className="flex items-center gap-3">
-          <Link href="#contact" className="topbar-cta hidden sm:inline-flex">
-            {dictionary.contact}
-          </Link>
-          <div className="hidden md:block">
-            <LanguageSwitcher />
-          </div>
-          <MobileMenu dictionary={dictionary} />
-        </div>
+      <div className="hidden md:flex h-5 flex-row items-center gap-1 lg:gap-3">
+        {panels.map(({ name, id }: { name: string; id: string }) => (
+          <Button aria-label={name} key={id} variant={"link"}>
+            <Link
+              href={`/#${id}`}
+              className="text-[10px] sm:text-xs md:text-sm"
+            >
+              {dictionary[name as keyof typeof dictionary]}
+            </Link>
+          </Button>
+        ))}
+        <LanguageSwitcher />
       </div>
-    </header>
+
+      <MobileMenu dictionary={dictionary} />
+    </nav>
   );
 };
 

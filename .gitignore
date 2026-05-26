@@ -27,3 +27,6 @@ bun.lock
 *.lock
 .open-next/*
 .wrangler/*
+
+# TypeScript incremental build info
+*.tsbuildinfo

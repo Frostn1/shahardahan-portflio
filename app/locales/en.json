@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Shahar Dahan | Results Driven Coaching",
-    "description": "Coaching athletes at every level toward success while enjoying the journey"
+    "description": "Certified endurance coach, Ironman & MTB racer in Israel and abroad. Personal programs in triathlon and cycling, TrainingPeaks tracking and daily WhatsApp guidance. Free intro call."
   },
   "navbar": {
     "home": "Home",
@@ -17,13 +17,13 @@
   "main": {
     "home": {
       "name": "Shahar Dahan",
-      "title": "Triathlon & Fitness Coach",
-      "eyebrow": "Certified triathlon & fitness coach",
-      "headline1": "Coaching athletes",
-      "headline2": "on the way to",
-      "headline3": "their goals",
-      "visionDescription": "Advanced training methods and tracking tools, with close personal guidance — for endurance athletes, post-injury recovery, and anyone who wants to get fit the smart way.",
-      "ctaPrimary": "Book an intro call",
+      "title": "Certified endurance coach",
+      "eyebrow": "Results-driven coaching",
+      "headline1": "Certified endurance coach —",
+      "headline2": "Ironman & MTB racer",
+      "headline3": "in Israel and abroad",
+      "visionDescription": "Personal programs in triathlon, road cycling and MTB. TrainingPeaks + daily WhatsApp guidance — a coach who still swims, rides and runs with you.",
+      "ctaPrimary": "Book a free intro call",
       "ctaGhost": "What I offer",
       "tag1": "Ironman · Marathon · Cycling",
       "tag2": "Training Peaks · WKO5",

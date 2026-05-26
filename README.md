@@ -29,8 +29,27 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Deploys run automatically on push via [GitHub Actions](.github/workflows/deploy.yml):
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Branch | Worker | URL |
+| --- | --- | --- |
+| `main` | `shahardahan-portflio-workers` | https://shahardahan.com |
+| `dev`  | `shahardahan-portflio-staging` | https://shahardahan-portflio-staging.aui-svi.workers.dev |
+
+You can also trigger either deploy manually from the Actions tab → **Deploy** → **Run workflow**.
+
+### One-time setup
+
+Add the following repository secrets in **Settings → Secrets and variables → Actions**:
+
+- `CLOUDFLARE_API_TOKEN` — create at <https://dash.cloudflare.com/profile/api-tokens> using the **Edit Cloudflare Workers** template
+- `CLOUDFLARE_ACCOUNT_ID` — shown on any zone overview, or via `npx wrangler whoami`
+
+### Local deploys
+
+```bash
+bun run deploy                # production
+npx wrangler deploy --env staging   # staging
+```

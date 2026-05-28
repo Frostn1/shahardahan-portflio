@@ -1,11 +1,267 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-* {
-    /*user-select: none;*/
+*,
+*::before,
+*::after {
     -ms-overflow-style: none; /* IE and Edge */
     scrollbar-width: none; /* Firefox */
-    font-family: Verlan, sans-serif;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    background: #0a0a0a;
+    color: #f5f3ee;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-space-grotesk), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+body[dir="rtl"] {
+    font-family: var(--font-heebo), var(--font-space-grotesk), system-ui,
+        sans-serif;
+}
+body[dir="rtl"] .rd-display {
+    font-family: var(--font-heebo), var(--font-archivo-black), sans-serif !important;
+    font-weight: 900 !important;
+}
+body[dir="rtl"] .rd-mono {
+    font-family: var(--font-heebo), var(--font-jetbrains-mono), monospace !important;
+    font-weight: 700 !important;
+}
+
+::selection {
+    background: #ff5c16;
+    color: #0a0a0a;
+}
+
+/* Race Day responsive helpers */
+.rd-grid-2 {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 40px;
+}
+.rd-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+.rd-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+.rd-grid-6 {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+}
+.rd-nav-links {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+}
+.rd-pad {
+    padding: 0 56px;
+}
+.rd-pad-y {
+    padding: 112px 56px;
+}
+.rd-hide-mobile {
+    display: initial;
+}
+.rd-show-mobile {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .rd-grid-2,
+    .rd-grid-3,
+    .rd-grid-4 {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+    .rd-grid-6 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .rd-nav-links {
+        display: none;
+    }
+    .rd-pad {
+        padding: 0 20px;
+    }
+    .rd-pad-y {
+        padding: 64px 20px;
+    }
+    .rd-hide-mobile {
+        display: none;
+    }
+    .rd-show-mobile {
+        display: initial;
+    }
+    .rd-display-xl {
+        font-size: 56px !important;
+    }
+    .rd-display-lg {
+        font-size: 44px !important;
+    }
+    .rd-display-md {
+        font-size: 36px !important;
+    }
+    .rd-hero-sub {
+        font-size: 16px !important;
+    }
+    .rd-hero-sub-line {
+        white-space: normal !important;
+    }
+    .rd-coaching-row {
+        grid-template-columns: 1fr !important;
+    }
+    .rd-faq-grid {
+        grid-template-columns: 1fr !important;
+    }
+    .rd-faq-photo {
+        max-width: 360px;
+        margin-inline: auto;
+    }
+}
+
+.rd-scroll-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    background: #ff5c16;
+    z-index: 100;
+    transform-origin: left;
+    transition: transform 0.08s linear;
+    width: 100%;
+}
+body[dir="rtl"] .rd-scroll-bar {
+    left: auto;
+    right: 0;
+    transform-origin: right;
+}
+
+.rd-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    animation: rd-fade 0.25s ease;
+}
+@keyframes rd-fade {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+@keyframes rd-pop {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.rd-card {
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease;
+}
+.rd-card:hover {
+    transform: translateY(-4px);
+}
+.rd-card:hover .rd-card-arrow {
+    transform: translateX(4px);
+}
+body[dir="rtl"] .rd-card:hover .rd-card-arrow {
+    transform: translateX(-4px);
+}
+.rd-card-arrow {
+    transition: transform 0.25s ease;
+}
+
+.rd-faq {
+    transition: background 0.2s;
+}
+.rd-faq:hover {
+    background: rgba(255, 92, 22, 0.04);
+}
+.rd-faq-content {
+    overflow: hidden;
+    transition:
+        max-height 0.3s ease,
+        opacity 0.25s ease,
+        margin-top 0.25s ease;
+}
+
+.rd-link {
+    position: relative;
+}
+.rd-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    height: 1px;
+    width: 0;
+    background: #ff5c16;
+    transition: width 0.25s ease;
+}
+.rd-link:hover::after {
+    width: 100%;
+}
+
+.rd-btn {
+    transition:
+        transform 0.15s ease,
+        background 0.15s ease,
+        color 0.15s ease;
+    cursor: pointer;
+    user-select: none;
+}
+.rd-btn:hover {
+    transform: translateY(-1px);
+}
+.rd-btn:active {
+    transform: translateY(0);
+}
+
+.rd-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(245, 243, 238, 0.2);
+    color: #f5f3ee;
+    font-family: var(--font-space-grotesk), sans-serif;
+    font-size: 15px;
+    padding: 12px 0;
+    outline: none;
+    transition: border-color 0.15s ease;
+}
+.rd-input:focus {
+    border-color: #ff5c16;
+}
+body[dir="rtl"] .rd-input {
+    font-family: var(--font-heebo), sans-serif;
+}
+
+@keyframes rd-marquee {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
 }
 ul {
     list-style-type: disc;
@@ -17,28 +273,12 @@ html {
     width: 100vw;
 }
 :root {
-    font-family: "Roboto-Slab Varela";
     --color-1: oklch(66.2% 0.225 25.9);
     --color-2: oklch(60.4% 0.26 302);
     --color-3: oklch(69.6% 0.165 251);
     --color-4: oklch(80.2% 0.134 225);
     --color-5: oklch(90.7% 0.231 133);
-    /* --_access-icon-left: 50px; */
     --_access-icon-right: calc(100% - 5rem);
-}
-
-@font-face {
-    font-family: "AuroRumpthut"; /*Can be any text*/
-    src:
-        local("AuroRumpthut"),
-        url("../fonts/Auro Rumpthut.ttf") format("truetype");
-}
-
-@font-face {
-    font-family: "Varela"; /*Can be any text*/
-    src:
-        local("Varela"),
-        url("../fonts/VarelaRound-Regular.ttf") format("truetype");
 }
 
 @custom-variant dark (&:is(.dark *));

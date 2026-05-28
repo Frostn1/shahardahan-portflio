@@ -1,13 +1,18 @@
 import { getDictionary } from "../lib/get-dictionary";
 import { Locale } from "../../i18n-config";
-import { Main } from "../components/layout/main";
+import { RaceDay } from "../components/race-day/race-day";
 
 export default async function IndexPage(props: {
   params: Promise<{ lang: Locale }>;
 }) {
   const { lang } = await props.params;
 
-  const dictionary = await getDictionary(lang);
+  const [en, he] = await Promise.all([getDictionary("en"), getDictionary("he")]);
 
-  return <Main dictionary={dictionary["main"]} />;
+  return (
+    <RaceDay
+      initialLang={lang}
+      dictionaries={{ en, he }}
+    />
+  );
 }

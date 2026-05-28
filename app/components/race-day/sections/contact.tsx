@@ -11,7 +11,7 @@ export function Contact({ dict }: { dict: Dict }) {
   return (
     <section
       id="contact"
-      style={{ background: T.accent, color: "#fff", padding: "112px 56px" }}
+      style={{ background: T.accent, color: "#fff" }}
       className="rd-pad-y"
     >
       <div

@@ -73,12 +73,17 @@ export function Hero({ dict }: { dict: Dict }) {
                       }
                     : {}),
                 };
+                // `size` is authored against the 124px desktop base; express it
+                // relative (em) so it scales with the responsive headline and
+                // stays proportionally smaller on mobile too.
                 return (
                   <span
                     key={i}
                     style={{
                       display: "block",
-                      ...(line.size ? { fontSize: line.size } : {}),
+                      ...(line.size
+                        ? { fontSize: `${line.size / 124}em` }
+                        : {}),
                     }}
                   >
                     {line.text}

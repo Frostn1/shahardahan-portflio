@@ -34,7 +34,53 @@ export function Testimonials({ dict }: { dict: Dict }) {
             style={{ display: "flex", flexDirection: "column", gap: 24 }}
           >
             <div
-              className="rd-display"
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 16,
+              }}
+            >
+              {t.src && (
+                <img
+                  src={t.src}
+                  alt={t.name}
+                  className="rd-testi-avatar"
+                  style={{
+                    borderRadius: "50%",
+                    objectFit: "cover",
+                    flexShrink: 0,
+                  }}
+                />
+              )}
+              <div>
+                <div
+                  className="rd-display"
+                  style={{
+                    fontFamily: T.display,
+                    fontSize: 14,
+                    color: T.ink,
+                    letterSpacing: "0.02em",
+                  }}
+                >
+                  {t.name.toUpperCase()}
+                </div>
+                <div
+                  className="rd-mono"
+                  style={{
+                    fontFamily: T.mono,
+                    fontSize: 11,
+                    color: T.dim,
+                    marginTop: 4,
+                    letterSpacing: "0.06em",
+                  }}
+                >
+                  {t.title}
+                </div>
+              </div>
+            </div>
+            <div className="rd-testi-divider" />
+            <div
+              className="rd-display rd-testi-quote"
               style={{
                 fontFamily: T.display,
                 fontSize: 64,
@@ -55,59 +101,6 @@ export function Testimonials({ dict }: { dict: Dict }) {
             >
               {t.description}
             </p>
-            <div
-              style={{
-                marginTop: "auto",
-                paddingTop: 20,
-                borderTop: `1px solid ${T.line}`,
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                gap: 16,
-              }}
-            >
-              <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-                {t.src && (
-                  <img
-                    src={t.src}
-                    alt={t.name}
-                    style={{
-                      width: 44,
-                      height: 44,
-                      borderRadius: "50%",
-                      objectFit: "cover",
-                      flexShrink: 0,
-                    }}
-                  />
-                )}
-                <div>
-                  <div
-                    className="rd-display"
-                    style={{
-                      fontFamily: T.display,
-                      fontSize: 14,
-                      color: T.ink,
-                      letterSpacing: "0.02em",
-                    }}
-                  >
-                    {t.name.toUpperCase()}
-                  </div>
-                  <div
-                    className="rd-mono"
-                    style={{
-                      fontFamily: T.mono,
-                      fontSize: 11,
-                      color: T.dim,
-                      marginTop: 4,
-                      letterSpacing: "0.06em",
-                    }}
-                  >
-                    {t.title}
-                  </div>
-                </div>
-              </div>
-              <Eyebrow>0{i + 1}</Eyebrow>
-            </div>
           </div>
         ))}
       </div>

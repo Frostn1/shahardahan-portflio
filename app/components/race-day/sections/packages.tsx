@@ -40,6 +40,7 @@ export function Packages({ dict }: { dict: Dict }) {
           <span style={{ color: T.accent }}>{offer.h_accent}</span>
         </h2>
         <p
+          className="rd-offer-intro"
           style={{
             maxWidth: 760,
             color: T.dim2,
@@ -67,6 +68,7 @@ export function Packages({ dict }: { dict: Dict }) {
         }}
       >
         <div
+          className="rd-coaching-photo"
           style={{
             background: `#1a1a1a url('/shahar-mtb.jpg') center / cover no-repeat`,
             minHeight: 560,
@@ -75,7 +77,7 @@ export function Packages({ dict }: { dict: Dict }) {
           aria-label="Shahar racing MTB"
         />
         <div
-          className="rd-card"
+          className="rd-card rd-coaching-card"
           onClick={() => openBooking(main.name)}
           dir="auto"
           style={{
@@ -119,6 +121,7 @@ export function Packages({ dict }: { dict: Dict }) {
           </div>
 
           <p
+            className="rd-card-who"
             style={{
               margin: 0,
               fontSize: 20,
@@ -184,10 +187,12 @@ export function Packages({ dict }: { dict: Dict }) {
                 fontWeight: 600,
                 letterSpacing: "0.1em",
                 textTransform: "uppercase",
-                display: "flex",
+                display: "inline-flex",
                 alignItems: "center",
                 gap: 10,
                 color: "#fff",
+                background: T.bg,
+                padding: "14px 20px",
               }}
             >
               {offer.apply} <Arrow size={14} color="#fff" />

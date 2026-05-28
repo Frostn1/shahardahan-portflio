@@ -94,7 +94,7 @@ export function About({ dict }: { dict: Dict }) {
               </p>
             ))}
           </div>
-          <div style={{ display: "flex", gap: 28, marginTop: 8, flexWrap: "wrap" }}>
+          <div className="rd-about-chips" style={{ display: "flex", gap: 28, marginTop: 8, flexWrap: "wrap" }}>
             {about.chips.map((t: string, i: number) => (
               <div key={i} style={{ display: "flex", alignItems: "center", gap: 10 }}>
                 <div style={{ width: 6, height: 6, background: T.accent }} />

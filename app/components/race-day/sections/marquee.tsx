@@ -41,10 +41,9 @@ export function Marquee({ items }: { items: string[] }) {
             }}
           >
             <span
-              className="rd-display"
+              className="rd-display rd-marquee-item"
               style={{
                 fontFamily: T.display,
-                fontSize: 36,
                 color: T.ink,
                 letterSpacing: "0.02em",
               }}

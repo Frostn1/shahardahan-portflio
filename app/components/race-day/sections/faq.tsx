@@ -3,11 +3,16 @@
 import { useState } from "react";
 import { T, Dict } from "../theme";
 import { Eyebrow } from "../atoms";
+import { useSite } from "../context";
 
 export function FAQ({ dict }: { dict: Dict }) {
   const cq = dict["common-questions"];
   const items: { question: string; answer: string }[] = cq.questions;
   const [open, setOpen] = useState(0);
+  const { lang } = useSite();
+  // RTL (Hebrew) mirrors the whole grid: photo column flips to the left and
+  // each row's dot/plus swap sides. English stays LTR.
+  const dir = lang === "he" ? "rtl" : "ltr";
   return (
     <section
       id="faq"
@@ -21,7 +26,7 @@ export function FAQ({ dict }: { dict: Dict }) {
           gridTemplateColumns: "0.7fr 1.3fr 480px",
           gap: 56,
           alignItems: "center",
-          direction: "ltr",
+          direction: dir,
         }}
       >
         <div>

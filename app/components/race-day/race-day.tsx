@@ -18,6 +18,7 @@ import { FAQ } from "./sections/faq";
 import { Apply } from "./sections/apply";
 import { Contact } from "./sections/contact";
 import { Footer } from "./sections/footer";
+import { FloatingCta } from "./sections/floating-cta";
 
 export function RaceDay({
   initialLang,
@@ -73,6 +74,7 @@ export function RaceDay({
       <FAQ dict={dict} />
       <Contact dict={dict} />
       <Footer dict={dict} />
+      <FloatingCta label={navDict.cta} />
     </SiteCtx.Provider>
   );
 }

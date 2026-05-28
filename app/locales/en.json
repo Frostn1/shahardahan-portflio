@@ -113,6 +113,9 @@
     },
     "contact": {
       "callToAction": "Ready to start?",
+      "bookTitle": "Book a free intro call",
+      "bookSubtitle": "Pick a time on the calendar that works for you.",
+      "bookCta": "Schedule a meeting",
       "socials": {
         "title": "Find me on social media!",
         "instagram": "Instagram",
@@ -122,6 +125,11 @@
         "linkedin": "LinkedIn"
       },
       "whatsappText": "I would like to receive additional information"
+    },
+    "book": {
+      "title": "Pick a time for an intro call",
+      "subtitle": "Choose a slot on the calendar. You'll receive a calendar invite with a link to the call.",
+      "back": "Back"
     },
     "accessibility": {
       "title": "Accessibility Statement",

@@ -1,16 +1,16 @@
 import { Suspense } from "react";
 import { Locale } from "../../../i18n-config";
 import { getDictionary } from "../../lib/get-dictionary";
-import BookClient from "./book-client";
+import { BookPage } from "../../components/book/book-page";
 
-export default async function BookPage(props: {
+export default async function Book(props: {
   params: Promise<{ lang: Locale }>;
 }) {
   const { lang } = await props.params;
-  const dictionary = await getDictionary(lang);
+  const dict = await getDictionary(lang);
   return (
     <Suspense fallback={null}>
-      <BookClient dictionary={dictionary.main.book} lang={lang} />
+      <BookPage lang={lang} dict={dict} />
     </Suspense>
   );
 }

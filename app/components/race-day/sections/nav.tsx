@@ -56,15 +56,15 @@ export function Nav({ navDict }: { navDict: Dict }) {
         >
           <div
             style={{
-              width: 36,
-              height: 36,
+              width: isMobile ? 34 : 36,
+              height: isMobile ? 34 : 36,
               background: T.accent,
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
               fontFamily: T.display,
               color: "#fff",
-              fontSize: 17,
+              fontSize: isMobile ? 16 : 17,
             }}
           >
             SD
@@ -74,9 +74,12 @@ export function Nav({ navDict }: { navDict: Dict }) {
               className="rd-display"
               style={{
                 fontFamily: T.display,
-                fontSize: 24,
+                // English title is longer than the Hebrew, so shrink it a touch
+                // on mobile to keep "SHAHAR DAHAN" on one line.
+                fontSize: isMobile ? (lang === "en" ? 16 : 23) : 24,
                 color: T.ink,
                 letterSpacing: "0.02em",
+                whiteSpace: "nowrap",
               }}
             >
               {navDict.title}
@@ -85,10 +88,10 @@ export function Nav({ navDict }: { navDict: Dict }) {
               className="rd-mono"
               style={{
                 fontFamily: T.mono,
-                fontSize: 13,
+                fontSize: isMobile ? 11 : 13,
                 color: T.dim,
-                marginTop: 5,
-                letterSpacing: "0.18em",
+                marginTop: isMobile ? 4 : 5,
+                letterSpacing: isMobile ? "0.14em" : "0.18em",
                 textTransform: "uppercase",
               }}
             >

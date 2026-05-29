@@ -70,7 +70,7 @@ export function BookPage({ lang, dict }: { lang: Locale; dict: any }) {
     >
       <header
         style={{
-          padding: "20px 56px",
+          padding: "20px clamp(18px, 5vw, 56px)",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
@@ -146,7 +146,7 @@ export function BookPage({ lang, dict }: { lang: Locale; dict: any }) {
 
       <section
         style={{
-          padding: "56px 56px 24px",
+          padding: "clamp(40px, 8vw, 56px) clamp(18px, 5vw, 56px) 24px",
           textAlign: "center",
         }}
       >
@@ -166,7 +166,7 @@ export function BookPage({ lang, dict }: { lang: Locale; dict: any }) {
           className="rd-display"
           style={{
             fontFamily: T.display,
-            fontSize: 64,
+            fontSize: "clamp(34px, 8vw, 64px)",
             lineHeight: 0.95,
             letterSpacing: "-0.01em",
             margin: "16px 0 0",
@@ -180,7 +180,7 @@ export function BookPage({ lang, dict }: { lang: Locale; dict: any }) {
       <div
         style={{
           flex: 1,
-          padding: "0 24px 56px",
+          padding: "0 clamp(8px, 3vw, 24px) 56px",
           minHeight: 700,
         }}
       >

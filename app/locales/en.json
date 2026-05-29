@@ -66,7 +66,7 @@
         },
         {
           "n": "02",
-          "t": "Deep Assessment",
+          "t": "Detailed Assessment",
           "d": "After our intro call, I’ll send a focused questionnaire covering your training history, current fitness, life load, and constraints.\n\nWe’ll identify what has worked, what needs improvement, and build a realistic race and goal calendar for the season.\n\nFrom there, we define your key goals and season anchor points."
         },
         {
@@ -86,7 +86,7 @@
       "h_1": "ONE PLAN.",
       "h_accent": "Personalized for you!",
       "intro": "A fully personalized program, built specifically for you.",
-      "apply": "Let's Go",
+      "apply": "Ready to Start?",
       "cards": [
         {
           "icon": "chat",
@@ -120,7 +120,7 @@
         "price": "590",
         "currency": "₪",
         "period": "/ month",
-        "who": "For triathletes, road cyclists, and MTB riders aiming for real 1:1.\nWith a goal, the commitment, and the means to invest in themselves.",
+        "who": "For triathletes, road cyclists, and MTB riders aiming for real 1:1. With a goal, the commitment, and the means to invest in themselves.",
         "includes": [
           "Fully personalized TrainingPeaks program",
           "Endurance, strength, mobility & ROM combined",
@@ -187,7 +187,7 @@
         },
         {
           "name": "Avraham Eaton",
-          "title": "Triathlete",
+          "title": "Training for my first IM",
           "description": "Shahar is an excellent, professional, and patient coach who is always available and provides quick and caring support. He tailors the training programs precisely to my level and to my complex schedule between work, studies, and life (which is really not simple in my case) – and always with a truly personal approach and a genuine desire to help.",
           "src": "https://ik.imagekit.io/seandahan/Shahar%20Images/avraham.jpeg?updatedAt=1762376127828"
         },
@@ -199,7 +199,7 @@
         },
         {
           "name": "Yanai Dado",
-          "title": "Cyclist",
+          "title": "Training for my first Half IM",
           "description": "The training program is fully personalized according to my schedule and syncs seamlessly with my watch. The workouts helped me a lot — especially in cycling and swimming, where I had no previous experience and saw the biggest improvements.",
           "src": "https://ik.imagekit.io/seandahan/Shahar%20Images/yanay.jpeg?updatedAt=1761331457267"
         },

@@ -7,10 +7,11 @@ export function Process({ dict }: { dict: Dict }) {
   const process = dict.process;
   return (
     <section
-      className="rd-pad-y"
+      className="rd-pad-y rd-process-sec"
       style={{ borderBottom: `1px solid ${T.line}`, background: T.panel }}
     >
       <div
+        className="rd-process-head"
         style={{
           display: "flex",
           justifyContent: "space-between",
@@ -43,6 +44,7 @@ export function Process({ dict }: { dict: Dict }) {
         {process.steps.map((s: any, i: number) => (
           <div
             key={i}
+            className="rd-process-step"
             style={{
               background: T.panel,
               padding: "36px 28px",
@@ -53,7 +55,7 @@ export function Process({ dict }: { dict: Dict }) {
             }}
           >
             <div
-              className="rd-display"
+              className="rd-display rd-process-num"
               style={{
                 fontFamily: T.display,
                 fontSize: 48,

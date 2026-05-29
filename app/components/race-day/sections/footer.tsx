@@ -7,9 +7,8 @@ export function Footer({ dict }: { dict: Dict }) {
   const f = dict.footer;
   return (
     <div
-      className="rd-pad"
       style={{
-        padding: "32px 56px",
+        padding: "32px clamp(18px, 5vw, 56px)",
         display: "flex",
         justifyContent: "space-between",
         alignItems: "center",

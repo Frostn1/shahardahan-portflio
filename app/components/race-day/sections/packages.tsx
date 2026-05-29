@@ -150,7 +150,7 @@ export function Packages({ dict }: { dict: Dict }) {
                 key={j}
                 className="rd-card-include"
                 style={{
-                  fontSize: 16,
+                  fontSize: 18,
                   display: "flex",
                   alignItems: "center",
                   gap: 12,

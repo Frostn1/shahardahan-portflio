@@ -2,7 +2,6 @@ import { i18n, Locale } from "../../i18n-config";
 import { getDictionary } from "../lib/get-dictionary";
 import "./globals.css";
 import { Metadata } from "next";
-import { ConsentBanner } from "../components/consent-banner";
 import {
   Archivo_Black,
   Space_Grotesk,
@@ -65,32 +64,11 @@ export default async function RootLayout(
     >
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        {/* Google Consent Mode v2 — opt-out model: analytics is granted by
-            default so GA collects on every page load; a visitor who clicks
-            "Decline" on the banner is remembered and switched to denied. Ad
-            signals stay denied (no advertising features used). Runs before
-            gtag.js; rendered as a plain server-side <script> so the snippet is
-            present in the initial HTML and Google can detect it. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('consent', 'default', {
-                ad_storage: 'denied',
-                ad_user_data: 'denied',
-                ad_personalization: 'denied',
-                analytics_storage: 'granted'
-              });
-              try {
-                if (localStorage.getItem('cookie-consent') === 'denied') {
-                  gtag('consent', 'update', { analytics_storage: 'denied' });
-                }
-              } catch (e) {}
-            `,
-          }}
-        />
-        {/* Google tag (gtag.js) */}
+        {/* Google tag (gtag.js) — runs directly, no consent gate.
+            TODO (later): show the consent banner + Consent Mode for EU
+            visitors only, based on geolocation. The banner component and its
+            EN/HE copy are kept in app/components/consent-banner.tsx and the
+            `consent` dictionary key for that. */}
         <script
           async
           src="https://www.googletagmanager.com/gtag/js?id=G-4EBXRF29XY"
@@ -124,7 +102,6 @@ export default async function RootLayout(
         style={{ background: "#0a0a0a", color: "#f5f3ee" }}
       >
         {props.children}
-        <ConsentBanner lang={params.lang} dict={dictionary.consent} />
       </body>
     </html>
   );

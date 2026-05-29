@@ -4,6 +4,12 @@
     "ogTitle": "Shahar Dahan | Certified Endurance Coach | Triathlon & Cycling | 7× Ironman, Cape Epic & Epic Israel finisher | From first finish line to the podium",
     "description": "7× Ironman · ABSA Cape Epic · Epic Israel"
   },
+  "consent": {
+    "message": "We use cookies to measure site traffic and improve your experience. Analytics cookies are only set if you accept.",
+    "accept": "Accept",
+    "decline": "Decline",
+    "learnMore": "Privacy Policy"
+  },
   "navbar": {
     "home": "Home",
     "offer": "Coaching",

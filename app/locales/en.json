@@ -1,164 +1,30 @@
 {
   "meta": {
-    "title": "Shahar Dahan | Certified Endurance Coach | 7× Ironman, Cape Epic Finisher",
-    "description": "Certified endurance coach for triathletes and cyclists. 7× Ironman finisher, Cape Epic, Epic Israel. Personalized TrainingPeaks programs with daily WhatsApp guidance."
+    "title": "Shahar Dahan | Results Driven Coaching",
+    "description": "Coaching athletes at every level toward success while enjoying the journey"
   },
   "navbar": {
     "home": "Home",
-    "offer": "Coaching",
+    "offer": "Offer",
     "about": "About",
     "common-questions": "FAQ",
     "contact": "Contact",
-    "testimonials": "Athletes",
-    "title": "SHAHAR DAHAN",
-    "subtitle": "Endurance Coach",
-    "homeAriaLabel": "Home",
-    "cta": "Book Intro Call"
+    "testimonials": "Testimonials",
+    "title": "Shahar Dahan | Results Driven Coaching",
+    "homeAriaLabel": "Home"
   },
   "main": {
-    "hero": {
-      "headline_lines": [
-        { "text": "FROM YOUR" },
-        { "text": "FIRST", "accent": "START" },
-        { "text": "LINE - TO THE" },
-        { "accent": "podium.", "italic": true }
-      ],
-      "sub_lines": [
-        "Endurance coaching for athletes who want to go further.",
-        "",
-        "1:1 triathlon, road cycling and mountain biking coaching with Shahar Dahan — seven-time Ironman finisher, Cape Epic and Epic Israel finisher.",
-        "",
-        "Real racing experience, translated into smart, personalized coaching."
-      ],
-      "ctaPrimary": "Book Free Intro Call",
-      "ctaSecondary": "See Coaching ↓",
-      "photoCaption": "Copenhagen · IRONMAN",
-      "photoLeg": "BIKE LEG"
+    "home": {
+      "name": "Shahar Dahan",
+      "title": "Triathlon & Fitness Coach",
+      "visionDescription": "Coaching athletes at every level toward success while enjoying the journey",
+      "contactTitle": "Connect"
     },
-    "stats": [
-      { "value": "7×", "label": "Full Ironman" },
-      { "value": "4×", "label": "Half Ironman" },
-      { "value": "5×", "label": "EPIC MTB Marathon" }
-    ],
     "about": {
-      "eyebrow": "",
-      "h_1": "A coach who's",
-      "h_accent": "been there",
-      "h_2": "at",
-      "h_3": "km 140.",
-      "paragraphs": [
-        "I'm Shahar. For twenty-three years, I built a career in tech.\nThen I stepped away from it — and gave the rest of my life back to the sport I had always loved.",
-        "Seven Ironman finishes. ABSA Cape Epic. Multiple Epic Israel finishes.",
-        "The fatigue at km 140. The doubt at 4 a.m. The moment a race plan falls apart and you have to rebuild it between aid stations — I've been there.",
-        "The programs I build for you are shaped by what I’ve learned out on course, not just what’s written in textbooks."
-      ],
-      "chips": ["TrainingPeaks", "World Wide-aligned", "Full-time coach"]
+      "description": "<p>After 23 years in tech, I followed my passion and became a certified <b>Triathlon Instructor</b> and <b>Personal Fitness Coach</b>.\n\nI specialize in <b>performance and rehab coaching</b>—helping athletes prepare for triathlons, Ironman, MTB races, and marathons, as well as guiding people through recovery and strength-building after injury.\n\nMy goal: to help you <b>train smarter, recover stronger, and live better.</b></p>",
+      "readmore": "Read more"
     },
-    "process": {
-      "eyebrow": "",
-      "h": "HOW WE",
-      "h_accent": "WORK.",
-      "steps": [
-        {
-          "n": "01",
-          "t": "Discovery Call",
-          "d": "30-minute intro call\nA focused conversation to understand your training, schedule, constraints, and goals.\n\nWe’ll review your current routine and upcoming events, and decide together whether we’re the right fit.\n\nFree. No commitment."
-        },
-        {
-          "n": "02",
-          "t": "Detailed Assessment",
-          "d": "After our intro call, I’ll send a focused questionnaire covering your training history, current fitness, life load, and constraints.\n\nWe’ll identify what has worked, what needs improvement, and build a realistic race and goal calendar for the season.\n\nFrom there, we define your key goals and season anchor points."
-        },
-        {
-          "n": "03",
-          "t": "The Plan",
-          "d": "A personalized training program in TrainingPeaks, with full coaching management.\n\nOngoing tracking and analysis of every session — load, performance, and recovery.\n\nDynamic adjustments based on real-world data, not a fixed plan.\n\nContinuous feedback and control over key performance metrics."
-        },
-        {
-          "n": "04",
-          "t": "Race Week",
-          "d": "Focused guidance and precise final preparation toward race day — pacing, nutrition, tapering, and A/B scenario planning.\n\nWe’ll also refine mental cues, effort management, and race-day decision-making.\n\nI’m available on WhatsApp on race morning for any question, hesitation, or last-minute adjustment."
-        }
-      ]
-    },
-    "offer": {
-      "eyebrow": "",
-      "h_1": "ONE PLAN.",
-      "h_accent": "Personalized for you!",
-      "intro": "A fully personalized program, built specifically for you.",
-      "apply": "Ready to Start?",
-      "cards": [
-        {
-          "icon": "chat",
-          "title": "Discovery Call",
-          "desc": "A one-on-one conversation where I understand where you are today, what your goals are, and what the challenges look like. From there, we build your personal path."
-        },
-        {
-          "icon": "plan",
-          "title": "Personal Training Program",
-          "desc": "A customized TrainingPeaks program that updates continuously based on your progress, your body, and your life."
-        },
-        {
-          "icon": "whatsapp",
-          "title": "Daily WhatsApp Support",
-          "desc": "I'm with you every step of the way. Any question that comes up — execution, fatigue, injury, travel — I'm here to answer."
-        },
-        {
-          "icon": "push",
-          "title": "Push & Motivation",
-          "desc": "It matters to me that you start, and I'm not going to let you off the hook. I make sure you do the work, give you the push you need, and stay focused with you on the process."
-        },
-        {
-          "icon": "training",
-          "title": "Personal Coaching",
-          "desc": "Monthly endurance program — swim, bike, run. Combined with strength, mobility & range of motion. Built around your goals, level, and schedule."
-        }
-      ],
-      "main": {
-        "name": "Personal Coaching",
-        "sub": "Monthly endurance program",
-        "price": "590",
-        "currency": "₪",
-        "period": "/ month",
-        "who": "For triathletes, road cyclists, and MTB riders aiming for real 1:1. With a goal, the commitment, and the means to invest in themselves.",
-        "includes": [
-          "Fully personalized TrainingPeaks program",
-          "Endurance, strength, mobility & ROM combined",
-          "Daily WhatsApp support",
-          "Ongoing progress analysis",
-          "Motivation & goal-sharpening calls",
-          "Adjustments for life (work, family, injury, travel)",
-          "Race strategy"
-        ]
-      },
-      "addons_title": "Add-ons",
-      "addons": [
-        {
-          "name": "Setup Fee",
-          "price": "250 ₪",
-          "period": "one-time",
-          "desc": "Covers TrainingPeaks setup, device sync, in-depth intro call, and baseline data collection."
-        },
-        {
-          "name": "Race Prep Intensive",
-          "price": "+300 ₪",
-          "period": "in the month before a race",
-          "desc": "Weekly call instead of monthly, pre-race video call, and heightened WhatsApp support during race week."
-        }
-      ]
-    },
-    "marquee": [
-      "ABSA CAPE EPIC",
-      "ISRAEL EPIC",
-      "4 Island Epic",
-      "ISRAMAN FULL IRONMAN",
-      "COPENHAGEN IRONMAN",
-      "FRANKFURT IRONMAN",
-      "AUSTRIA IRONMAN",
-      "ISRAMAN HALF IRONMAN"
-    ],
     "testimonials": {
-      "eyebrow": "",
       "title": "Testimonials",
       "testimonials": [
         {
@@ -170,7 +36,7 @@
         {
           "name": "Helen Moreh",
           "title": "Mountain Bike Rider",
-          "description": "My name is Helen, a competitive mountain biker for 5 years, age 53.\n\nIn a very short time, Shahar strengthened my natural athletic abilities and taught me there's another, better way to build a solid foundation.\nThanks to him, I have more confidence in my abilities.\nHe has a real talent for discovering his athletes' inner strength — all done calmly and peacefully.",
+          "description": "My name is Helen, a competitive mountain biker for 5 years, age 53.\n\nIn a very short time, Shahar strengthened my natural athletic abilities and taught me there’s another, better way to build a solid foundation.\nThanks to him, I have more confidence in my abilities.\nHe has a real talent for discovering his athletes’ inner strength — all done calmly and peacefully.",
           "src": "https://ik.imagekit.io/seandahan/Shahar%20Images/helen.jpeg?updatedAt=1761330901178"
         },
         {
@@ -186,20 +52,20 @@
           "src": "https://ik.imagekit.io/seandahan/Shahar%20Images/shlomi.jpeg?updatedAt=1761423235520"
         },
         {
-          "name": "Avraham Eaton",
-          "title": "Training for my first IM",
-          "description": "Shahar is an excellent, professional, and patient coach who is always available and provides quick and caring support. He tailors the training programs precisely to my level and to my complex schedule between work, studies, and life (which is really not simple in my case) – and always with a truly personal approach and a genuine desire to help.",
+          "name": "Avraham",
+          "title": "Triathlete",
+          "description": "Shahar is an excellent, professional, and patient coach who is always available and provides quick and caring support. He tailors the training programs precisely to my level and to my complex schedule between work, studies, and life (which is really not simple in my case) – and always with a truly personal approach and a genuine desire to help. I really feel that there is someone who is accompanying me throughout the entire journey.",
           "src": "https://ik.imagekit.io/seandahan/Shahar%20Images/avraham.jpeg?updatedAt=1762376127828"
         },
         {
-          "name": "Luba Berenstein",
+          "name": "Luba",
           "title": "Professional Cyclist",
-          "description": "Beyond the personalized training program with Shahar, it enabled me to become a competitive cyclist at the age of 46. Through accurate training aimed at improving all aspects of performance and tailored to the type of effort required in each competition, Shahar transformed my cycling entirely.",
+          "description": "Beyond the personalized training program with Shahar, it enabled me to become a competitive cyclist at the age of 46. Through accurate training aimed at improving all aspects of performance and tailored to the type of effort required in each competition, Shahar transformed my cycling entirely. The improvement in fitness, endurance, and the ability to manage a ride – whether in training or competition – was felt after just a few weeks of working together, and the progress continues to this day. The knowledge and experience Shahar brings to the process, along with his continuous availability for questions, considerations, and support, create a strong sense of trust and confidence for the trainee and strengthen the belief in the ability to achieve goals. I highly recommend Shahar to anyone interested in a professional, structured, precise, and goal-oriented training process!",
           "src": "https://ik.imagekit.io/seandahan/Shahar%20Images/luba.jpeg?updatedAt=1762376270972"
         },
         {
           "name": "Yanai Dado",
-          "title": "Training for my first Half IM",
+          "title": "Cyclist",
           "description": "The training program is fully personalized according to my schedule and syncs seamlessly with my watch. The workouts helped me a lot — especially in cycling and swimming, where I had no previous experience and saw the biggest improvements.",
           "src": "https://ik.imagekit.io/seandahan/Shahar%20Images/yanay.jpeg?updatedAt=1761331457267"
         },
@@ -211,125 +77,59 @@
         }
       ]
     },
+    "offer": {
+      "title": "What I Offer",
+      "offers": [
+        {
+          "title": "Post injury rehabilitation program",
+          "description": "<ul><li>Improve range of motion, flexibility, and strength</li><li>Gradually build confidence, return to general fitness</li><li>Customized weekly plan, using Training Peaks software</li><li>Personal guidance throughout the process, with on-demand communication for questions and adjustments</li></ul>"
+        },
+        {
+          "title": "Cycling or Running training",
+          "description": "<ul><li>Training focused on strength (aerobic, anaerobic, and explosive power)</li><li>Cycling/Running technique workouts</li><li>Customized weekly plan, using Training Peaks software</li><li>Personal guidance throughout the process, with on-demand communication for questions and adjustments</li></ul>"
+        },
+        {
+          "title": "Triathlon Coaching",
+          "description": "<ul><li>Coaching on Tri disciplines (swimming, cycling, and running)</li><li>Open water swimming practice and transition training</li><li>Customized weekly plan, using Training Peaks software</li><li>Personal guidance throughout the process, with on-demand communication for questions and adjustments</li></ul>"
+        }
+      ]
+    },
     "common-questions": {
-      "eyebrow": "",
-      "h_1": "QUESTIONS,",
-      "h_accent": "answered.",
-      "sub": "Didn't find your answer?\nMessage me on WhatsApp — I read every one.",
       "title": "Frequently Asked Questions",
       "questions": [
         {
-          "question": "I'm starting from zero. Is that okay?",
-          "answer": "Yes. That's where most athletes start.\nThe first goal is to build a real foundation, habits, and consistency — before we talk performance."
+          "question": "How does it work?",
+          "answer": "<ul><li>A personal and professional plan tailored to the athlete’s goals</li><li>Workout analysis and constant feedback using advanced technology</li><li>Briefings/debriefings before and after races and important workouts</li><li>On-demand communication and plan adjustments</li></ul>"
         },
         {
-          "question": "What does the process actually look like?",
-          "answer": "A personalized program in TrainingPeaks, ongoing monitoring, workout analysis, dynamic adjustments, and continuous feedback.\nThe plan evolves based on real execution, load, recovery, and life."
+          "question": "Who is it for?",
+          "answer": "<ul><li>Triathletes<ul><li>Beginner with basic knowledge</li><li>Professional seeking to improve their performance</li></ul></li><li>Cyclists and Runners of all levels</li><li>Athletes &amp; individuals who want to recover from injury effectively</li></ul>"
         },
         {
-          "question": "Can I train remotely from anywhere?",
-          "answer": "Yes. The entire coaching relationship is online — we can work together from anywhere in the world."
-        },
-        {
-          "question": "How do we communicate?",
-          "answer": "Mostly through WhatsApp and TrainingPeaks.\nI'm available for questions, updates, adjustments, and feedback throughout the process."
-        },
-        {
-          "question": "I don't have a lot of time to train. Can this still work?",
-          "answer": "Yes.\nThe plan is built around your life — work, family, load, and real-life constraints.\nThe goal is a sustainable process you can stick with over time."
-        },
-        {
-          "question": "I'm coming back from an injury. Is this for me?",
-          "answer": "In most cases, yes.\nThe focus is on gradual build-up, smart load management, and listening to your body — for healthy, lasting progress."
-        },
-        {
-          "question": "How often does the program update?",
-          "answer": "The program is dynamic and updates continuously based on workout execution, recovery, load, and changes in your routine."
-        },
-        {
-          "question": "What happens if I miss a workout or a week?",
-          "answer": "Nothing is \"ruined.\"\nLife happens — and the plan knows how to adapt to reality.\nThe goal is consistency over time, not perfection."
-        },
-        {
-          "question": "Do you only work with triathletes?",
-          "answer": "No.\nI also work with road cyclists, endurance runners, and athletes who want to build fitness, performance, and a real training process."
+          "question": "Ready to start?",
+          "answer": "<ul><li>If you are preparing for a triathlon or cycling competition</li><li>Enjoy independent training</li><li>Looking for a coach who will provide personal attention, close guidance, and a professional training plan</li><li>Want to balance family life with your passion for sports</li><b>You’ve come to the right place!</b></ul>"
         }
       ]
     },
     "contact": {
-      "eyebrow": "",
-      "h_1": "LET'S BUILD",
-      "h_accent": "your personalized plan!",
       "callToAction": "Ready to start?",
-      "ctaPrimary": "Book Free 30-min Call",
-      "ctaWhatsapp": "WhatsApp Me",
-      "labels": {
-        "email": "Email",
-        "phone": "Phone",
-        "instagram": "Instagram",
-        "location": "Location"
-      },
-      "values": {
-        "email": "coach@shahardahan.com",
-        "phone": "+1 206 910 7427",
-        "whatsapp": "+972 52-521-6872",
-        "instagram": "@coachdahan_",
-        "instagram_url": "https://instagram.com/coachdahan_",
-        "location": "Coaching Worldwide"
-      },
       "socials": {
         "title": "Find me on social media!",
         "instagram": "Instagram",
         "facebook": "Facebook",
+        "tiktok": "TikTok",
         "whatsapp": "WhatsApp",
         "linkedin": "LinkedIn"
       },
       "whatsappText": "I would like to receive additional information"
     },
-    "apply": {
-      "eyebrow": "",
-      "h_1": "SEND THE BASICS.",
-      "h_accent": "I'll take it from there.",
-      "intro": "A few details and what you're aiming for. The next screen lets you pick a time on my calendar with everything pre-filled.",
-      "fields": {
-        "name": "Your name",
-        "email": "Email",
-        "phone": "Phone / WhatsApp",
-        "goal": "Your goal or race"
-      },
-      "cta": "Let's Go",
-      "note": "Goes to my booking calendar — no payment, no commitment."
-    },
-    "modal": {
-      "eyebrow": "Book Intro Call",
-      "h": "FREE 30 MIN. NO PRESSURE.",
-      "intro": "Tell me a bit about where you are and where you want to go. I'll reach out within 24 hours to set a time.",
-      "fields": {
-        "name": "Your name",
-        "email": "Email",
-        "phone": "Phone / WhatsApp",
-        "track": "Track you're interested in",
-        "trackPlaceholder": "Pick one — we'll refine on the call",
-        "race": "Target race or goal",
-        "racePlaceholder": "e.g. IM 70.3 Israel, Nov 2026",
-        "anything": "Anything else I should know"
-      },
-      "freeNote": "Free · No commitment · 24h reply",
-      "submit": "Send Request",
-      "successH": "GOT IT. SEE YOU SOON.",
-      "successBody": "I'll reach out within 24 hours via WhatsApp or email to set up our intro call. Talk soon.",
-      "close": "Close"
-    },
     "accessibility": {
       "title": "Accessibility Statement",
-      "content": "Shahar Dahan – Endurance Coach is committed to providing an accessible website experience for all users. We strive to ensure that our website is usable by people with disabilities and that it meets the Web Content Accessibility Guidelines (WCAG) 2.1 AA standards."
+      "content": "Shahar Dahan - Results Driven Coaching is committed to providing an accessible website experience for all users. We strive to ensure that our website is usable by people with disabilities and that it meets the Web Content Accessibility Guidelines (WCAG) 2.1 AA standards."
     },
     "footer": {
       "accessibility": "Accessibility Statement",
-      "left": "SHAHAR DAHAN · ENDURANCE COACHING · © 2026",
-      "middle": "COACHING WORLDWIDE",
-      "back": "BACK TO TOP",
-      "text": "Shahar Dahan – Endurance Coach"
+      "text": "© 2025 Shahar Dahan - Results Driven Coaching"
     }
   }
 }

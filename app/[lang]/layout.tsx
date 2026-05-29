@@ -61,7 +61,10 @@ export default async function RootLayout(
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>{dictionary.meta.title}</title>
         <meta name="description" content={dictionary.meta.description} />
-        <meta property="og:title" content={dictionary.meta.title} />
+        <meta
+          property="og:title"
+          content={dictionary.meta.ogTitle ?? dictionary.meta.title}
+        />
         <meta property="og:description" content={dictionary.meta.description} />
       </head>
       <body

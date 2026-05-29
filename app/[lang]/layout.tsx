@@ -65,11 +65,12 @@ export default async function RootLayout(
     >
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        {/* Google Consent Mode v2 — deny analytics/ads by default so no cookies
-            fire until the visitor opts in (EU + Israel privacy law). Must run
-            before gtag.js; re-applies a returning visitor's prior accept.
-            Rendered as a plain server-side <script> (not next/script) so the
-            snippet is present in the initial HTML and Google can detect it. */}
+        {/* Google Consent Mode v2 — opt-out model: analytics is granted by
+            default so GA collects on every page load; a visitor who clicks
+            "Decline" on the banner is remembered and switched to denied. Ad
+            signals stay denied (no advertising features used). Runs before
+            gtag.js; rendered as a plain server-side <script> so the snippet is
+            present in the initial HTML and Google can detect it. */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -79,12 +80,11 @@ export default async function RootLayout(
                 ad_storage: 'denied',
                 ad_user_data: 'denied',
                 ad_personalization: 'denied',
-                analytics_storage: 'denied',
-                wait_for_update: 500
+                analytics_storage: 'granted'
               });
               try {
-                if (localStorage.getItem('cookie-consent') === 'granted') {
-                  gtag('consent', 'update', { analytics_storage: 'granted' });
+                if (localStorage.getItem('cookie-consent') === 'denied') {
+                  gtag('consent', 'update', { analytics_storage: 'denied' });
                 }
               } catch (e) {}
             `,

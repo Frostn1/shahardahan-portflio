@@ -57,11 +57,14 @@ export function middleware(request: NextRequest) {
 
     // e.g. incoming request is /products
     // The new URL is now /en-US/products
+    // 308 (permanent) so Google consolidates ranking signals onto the
+    // locale URL instead of keeping the bare "/" as a duplicate.
     return NextResponse.redirect(
       new URL(
         `/${locale}${pathname.startsWith("/") ? "" : "/"}${pathname}`,
         request.url,
       ),
+      308,
     );
   }
 }

@@ -2,7 +2,6 @@ import { i18n, Locale } from "../../i18n-config";
 import { getDictionary } from "../lib/get-dictionary";
 import "./globals.css";
 import { Metadata } from "next";
-import Script from "next/script";
 import { ConsentBanner } from "../components/consent-banner";
 import {
   Archivo_Black,
@@ -66,6 +65,46 @@ export default async function RootLayout(
     >
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        {/* Google Consent Mode v2 — deny analytics/ads by default so no cookies
+            fire until the visitor opts in (EU + Israel privacy law). Must run
+            before gtag.js; re-applies a returning visitor's prior accept.
+            Rendered as a plain server-side <script> (not next/script) so the
+            snippet is present in the initial HTML and Google can detect it. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('consent', 'default', {
+                ad_storage: 'denied',
+                ad_user_data: 'denied',
+                ad_personalization: 'denied',
+                analytics_storage: 'denied',
+                wait_for_update: 500
+              });
+              try {
+                if (localStorage.getItem('cookie-consent') === 'granted') {
+                  gtag('consent', 'update', { analytics_storage: 'granted' });
+                }
+              } catch (e) {}
+            `,
+          }}
+        />
+        {/* Google tag (gtag.js) */}
+        <script
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=G-4EBXRF29XY"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'G-4EBXRF29XY');
+            `,
+          }}
+        />
         <title>{dictionary.meta.title}</title>
         <meta name="description" content={dictionary.meta.description} />
         <meta
@@ -84,40 +123,6 @@ export default async function RootLayout(
         className="antialiased min-h-screen w-full"
         style={{ background: "#0a0a0a", color: "#f5f3ee" }}
       >
-        {/* Google Consent Mode v2 — deny analytics/ads by default so no
-            cookies fire until the visitor opts in (EU + Israel privacy law).
-            Runs before gtag.js; re-applies a returning visitor's prior accept. */}
-        <Script id="ga-consent-default" strategy="beforeInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('consent', 'default', {
-              ad_storage: 'denied',
-              ad_user_data: 'denied',
-              ad_personalization: 'denied',
-              analytics_storage: 'denied',
-              wait_for_update: 500
-            });
-            try {
-              if (localStorage.getItem('cookie-consent') === 'granted') {
-                gtag('consent', 'update', { analytics_storage: 'granted' });
-              }
-            } catch (e) {}
-          `}
-        </Script>
-        {/* Google Analytics (gtag.js) */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-4EBXRF29XY"
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-4EBXRF29XY');
-          `}
-        </Script>
         {props.children}
         <ConsentBanner lang={params.lang} dict={dictionary.consent} />
       </body>

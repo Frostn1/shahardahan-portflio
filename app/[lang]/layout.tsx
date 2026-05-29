@@ -63,10 +63,6 @@ export default async function RootLayout(
         <meta name="description" content={dictionary.meta.description} />
         <meta property="og:title" content={dictionary.meta.title} />
         <meta property="og:description" content={dictionary.meta.description} />
-        <meta
-          property="og:image"
-          content="https://ik.imagekit.io/seandahan/Shahar%20Images/WhatsApp%20Image%202025-12-09%20at%2013.18.39.jpeg"
-        />
       </head>
       <body
         className="antialiased min-h-screen w-full"

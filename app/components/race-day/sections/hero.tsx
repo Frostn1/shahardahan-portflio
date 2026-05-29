@@ -165,9 +165,20 @@ export function Hero({ dict }: { dict: Dict }) {
             if (line === "") {
               return <div key={i} style={{ height: "0.7em" }} />;
             }
+            // Credential-style lines mix LTR tokens (e.g. "ABSA Cape Epic",
+            // "4×") with RTL Hebrew. Splitting on the bullet separator and
+            // isolating each segment in <bdi> stops the Unicode bidi algorithm
+            // from reordering numbers/Latin across segments — without it the
+            // "4×" detaches from "אפיק ישראל" and jumps to the wrong segment.
+            const segments = line.split(" · ");
             return (
               <div key={i} className="rd-hero-sub-line">
-                {line}
+                {segments.map((seg, j) => (
+                  <React.Fragment key={j}>
+                    {j > 0 ? " · " : null}
+                    <bdi>{seg}</bdi>
+                  </React.Fragment>
+                ))}
               </div>
             );
           })}

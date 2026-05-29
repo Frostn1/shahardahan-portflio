@@ -1,30 +1,33 @@
 import { MetadataRoute } from "next";
 
+// Canonical domain (no www) — matches metadataBase in app/[lang]/layout.tsx.
+const baseUrl = "https://shahardahan.com";
+const languages = ["en", "he"] as const;
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://www.shahardahan.com";
+  const lastModified = new Date();
 
-  // Supported languages
-  const languages = ["en", "he"];
+  // Public, indexable pages (path is appended after the locale).
+  const pages = [{ path: "", priority: 1.0, changeFrequency: "weekly" as const }];
 
-  // Define your static pages
-  const pages = [
-    { path: "/", priority: 1.0, changefreq: "weekly" },
-    // later you can add: { path: "/about", priority: 0.9, changefreq: "monthly" }
-  ];
+  // Emit one entry per locale, each carrying the full set of hreflang
+  // alternates (incl. x-default) so Google treats /en and /he as the same
+  // page in two languages.
+  return pages.flatMap((page) => {
+    const alternates = {
+      languages: {
+        en: `${baseUrl}/en${page.path}`,
+        he: `${baseUrl}/he${page.path}`,
+        "x-default": `${baseUrl}/en${page.path}`,
+      },
+    };
 
-  // Generate sitemap entries for each language
-  const urls: MetadataRoute.Sitemap = [];
-
-  pages.forEach((page) => {
-    languages.forEach((lang) => {
-      urls.push({
-        url: `${baseUrl}/${lang}${page.path === "/" ? "" : page.path}`,
-        lastModified: new Date(),
-        changeFrequency: page.changefreq as any,
-        priority: page.priority,
-      });
-    });
+    return languages.map((lang) => ({
+      url: `${baseUrl}/${lang}${page.path}`,
+      lastModified,
+      changeFrequency: page.changeFrequency,
+      priority: page.priority,
+      alternates,
+    }));
   });
-
-  return urls;
 }

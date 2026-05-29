@@ -35,6 +35,9 @@ const heebo = Heebo({
 });
 
 export const metadata: Metadata = {
+  // Absolute base for generated metadata URLs (og:image, icon). Without this,
+  // Next emits http://localhost:3000/... which social scrapers can't fetch.
+  metadataBase: new URL("https://shahardahan.com"),
   title: "Shahar Dahan",
   description: "",
 };

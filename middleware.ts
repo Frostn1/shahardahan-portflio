@@ -42,9 +42,17 @@ export function middleware(request: NextRequest) {
       !pathname.startsWith(`/${locale}/`) && pathname !== `/${locale}`,
   );
 
+  // Next.js metadata routes (favicon, social images, etc.) live at the app
+  // root with no locale prefix — they must bypass the i18n redirect or they
+  // 404 (which breaks og:image link previews).
+  const isMetadataRoute =
+    pathname.includes("icon") ||
+    pathname.includes("opengraph-image") ||
+    pathname.includes("twitter-image");
+
   // Redirect if there is no locale
 
-  if (pathnameIsMissingLocale && !pathname.includes("icon")) {
+  if (pathnameIsMissingLocale && !isMetadataRoute) {
     const locale = getLocale(request);
 
     // e.g. incoming request is /products

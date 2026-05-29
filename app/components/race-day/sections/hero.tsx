@@ -42,11 +42,27 @@ export function Hero({ dict }: { dict: Dict }) {
         }}
       >
         <div>
+          {hero.eyebrow && (
+            <div
+              className="rd-mono rd-hero-eyebrow"
+              style={{
+                fontFamily: T.mono,
+                fontSize: 17,
+                fontWeight: 600,
+                letterSpacing: "0.14em",
+                textTransform: "uppercase",
+                color: T.accent,
+                marginBottom: 18,
+              }}
+            >
+              {hero.eyebrow}
+            </div>
+          )}
           <h1
             className="rd-display rd-display-xl rd-hero-headline"
             style={{
               fontFamily: T.display,
-              fontSize: "clamp(40px, 4.5vw, 84px)",
+              fontSize: headlineSize,
               lineHeight: 0.95,
               color: T.ink,
               marginTop: 0,

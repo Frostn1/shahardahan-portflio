@@ -18,6 +18,7 @@
   },
   "main": {
     "hero": {
+      "eyebrow": "TRIATHLON · ROAD CYCLING · MTB",
       "headline_lines": [
         { "text": "FROM YOUR FIRST RACE" },
         { "text": "TO THE", "accent": "PODIUM" }
@@ -39,7 +40,7 @@
     "stats": [
       { "value": "7×", "label": "Ironman" },
       { "value": "", "label": "ABSA Cape Epic" },
-      { "value": "4×", "label": "Israel Epic" }
+      { "value": "4×", "label": "Epic Israel" }
     ],
     "about": {
       "eyebrow": "",
@@ -49,9 +50,9 @@
       "h_3": "km 140.",
       "paragraphs": [
         "I'm Shahar. For twenty-three years, I built a career in tech.\nThen I stepped away from it — and gave the rest of my life back to the sport I had always loved.",
-        "Seven Ironman finishes. ABSA Cape Epic. Multiple Epic Israel finishes.",
-        "The fatigue at km 140. The doubt at 4 a.m. The moment a race plan falls apart and you have to rebuild it between aid stations — I've been there.",
-        "The programs I build for you are shaped by what I’ve learned out on course, not just what’s written in textbooks."
+        "The fatigue at km 140.\nThe doubt at 4 a.m., before the workout starts.\nThe moment a race plan falls apart and you have to rebuild it between aid stations.",
+        "I've been there.",
+        "The programs I build for you are shaped by what I've learned out on course — not just what's written in textbooks."
       ],
       "chips": ["TrainingPeaks", "World Wide-aligned", "Full-time coach"]
     },

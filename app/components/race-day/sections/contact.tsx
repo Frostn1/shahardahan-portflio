@@ -104,15 +104,11 @@ export function Contact({ dict }: { dict: Dict }) {
           {(
             [
               ["email", c.values.email, `mailto:${c.values.email}`],
-              ...(lang === "en"
-                ? ([
-                    [
-                      "phone",
-                      c.values.phone,
-                      `tel:${c.values.phone.replace(/[^0-9+]/g, "")}`,
-                    ],
-                  ] as const)
-                : ([] as const)),
+              [
+                "phone",
+                lang === "en" ? c.values.phone : c.values.phoneIl,
+                `tel:${(lang === "en" ? c.values.phone : c.values.phoneIl).replace(/[^0-9+]/g, "")}`,
+              ],
               ["instagram", c.values.instagram, c.values.instagram_url],
               ["location", c.values.location, null],
             ] as const
@@ -141,7 +137,8 @@ export function Contact({ dict }: { dict: Dict }) {
                   color: "#fff",
                 }}
               >
-                {v}
+                {/* Force LTR so the leading "+" stays on the left in RTL. */}
+                {key === "phone" ? <span dir="ltr">{v}</span> : v}
               </div>
             );
             const wrapperStyle: React.CSSProperties = {

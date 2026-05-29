@@ -1,8 +1,8 @@
 {
   "meta": {
-    "title": "Shahar Dahan | Certified Endurance Coach | 7× Ironman, Cape Epic Finisher",
+    "title": "Shahar Dahan",
     "ogTitle": "Shahar Dahan | Certified Endurance Coach | Triathlon & Cycling | 7× Ironman, Cape Epic & Epic Israel finisher | From first finish line to the podium",
-    "description": "Endurance Coach"
+    "description": "7× Ironman · ABSA Cape Epic · Epic Israel"
   },
   "navbar": {
     "home": "Home",
@@ -19,11 +19,10 @@
   "main": {
     "hero": {
       "headline_lines": [
-        { "text": "FROM YOUR" },
-        { "text": "FIRST", "accent": "START" },
-        { "text": "LINE - TO THE" },
-        { "accent": "podium.", "italic": true }
+        { "text": "FROM YOUR FIRST RACE" },
+        { "text": "TO THE", "accent": "PODIUM" }
       ],
+      "tagline": "Personal endurance coaching\nbuilt around your goals, not a template.",
       "sub_lines": [
         "Endurance coaching for athletes who want to go further.",
         "",
@@ -38,9 +37,9 @@
       "photoLeg": "BIKE LEG"
     },
     "stats": [
-      { "value": "7×", "label": "Full Ironman" },
-      { "value": "4×", "label": "Half Ironman" },
-      { "value": "5×", "label": "EPIC MTB Marathon" }
+      { "value": "7×", "label": "Ironman" },
+      { "value": "", "label": "ABSA Cape Epic" },
+      { "value": "4×", "label": "Israel Epic" }
     ],
     "about": {
       "eyebrow": "",
@@ -202,14 +201,12 @@
         {
           "name": "Yanai Dado",
           "title": "Training for my first Half IM",
-          "description": "The training program is fully personalized according to my schedule and syncs seamlessly with my watch. The workouts helped me a lot — especially in cycling and swimming, where I had no previous experience and saw the biggest improvements.",
-          "src": "https://ik.imagekit.io/seandahan/Shahar%20Images/yanay.jpeg?updatedAt=1761331457267"
+          "description": "The training program is fully personalized according to my schedule and syncs seamlessly with my watch. The workouts helped me a lot — especially in cycling and swimming, where I had no previous experience and saw the biggest improvements."
         },
         {
           "name": "Itamar Roginsky",
           "title": "Half Ironman Trainee",
-          "description": "I am Itamar, a 19-year-old half-ironman trainee.\nI got into the triathlon without any experience and thanks to Shahar I see a significant improvement and train systematically without burdening me and leading to suggestions.\nI highly recommend Shahar, a wonderful trainer with a personal and warm relationship to athletes.",
-          "src": "https://ik.imagekit.io/seandahan/Shahar%20Images/itamarr.jpeg?updatedAt=1761423235520"
+          "description": "I am Itamar, a 19-year-old half-ironman trainee.\nI got into the triathlon without any experience and thanks to Shahar I see a significant improvement and train systematically without burdening me and leading to suggestions.\nI highly recommend Shahar, a wonderful trainer with a personal and warm relationship to athletes."
         }
       ]
     },
@@ -324,10 +321,12 @@
     },
     "accessibility": {
       "title": "Accessibility Statement",
-      "content": "Shahar Dahan – Endurance Coach is committed to providing an accessible website experience for all users. We strive to ensure that our website is usable by people with disabilities and that it meets the Web Content Accessibility Guidelines (WCAG) 2.1 AA standards."
+      "content": "Shahar Dahan – Endurance Coach is committed to making this website accessible to all users, including people with disabilities. The site is built to follow the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA, in the spirit of Israeli Standard IS 5568 and the Equal Rights for Persons with Disabilities Law, 5758-1998 and its regulations. We work to continuously improve accessibility. Found a problem or an accessibility barrier? We'd like to know so we can fix it — contact us at coach@shahardahan.com or WhatsApp +972 52-521-6872 and we'll address it promptly."
     },
     "footer": {
       "accessibility": "Accessibility Statement",
+      "privacy": "Privacy Policy",
+      "terms": "Terms & Disclaimer",
       "left": "SHAHAR DAHAN · ENDURANCE COACHING · © 2026",
       "middle": "COACHING WORLDWIDE",
       "back": "BACK TO TOP",

@@ -5,7 +5,7 @@ import { T, Dict } from "../theme";
 import { useSite } from "../context";
 import { Arrow, PrimaryBtn, GhostBtn } from "../atoms";
 
-function HeroPhoto({ caption, leg }: { caption: string; leg: string }) {
+function HeroPhoto() {
   return (
     <div style={{ position: "relative", width: "100%", maxWidth: 480, marginInline: "auto" }}>
       <div
@@ -16,14 +16,19 @@ function HeroPhoto({ caption, leg }: { caption: string; leg: string }) {
           overflow: "hidden",
         }}
       />
-      <span className="sr-only">{`${caption} · ${leg}`}</span>
     </div>
   );
 }
 
 export function Hero({ dict }: { dict: Dict }) {
-  const { openBooking } = useSite();
+  const { lang, openBooking } = useSite();
   const hero = dict.hero;
+  // Headline must stay on two lines (each phrase one row). The lines are set to
+  // `nowrap` (see globals.css), so the font is sized with viewport-relative
+  // clamps tuned so the longest line just fits — Hebrew is shorter + narrower,
+  // so it can run larger. Mobile sizes are handled in globals.css.
+  const headlineSize =
+    lang === "he" ? "clamp(48px, 6.5vw, 108px)" : "clamp(42px, 4.7vw, 90px)";
 
   return (
     <section id="hero" className="rd-pad">
@@ -31,18 +36,18 @@ export function Hero({ dict }: { dict: Dict }) {
         className="rd-grid-2"
         style={{
           padding: "72px 0 24px",
-          gridTemplateColumns: "1.5fr 1fr",
+          gridTemplateColumns: "1.8fr 1fr",
           gap: 8,
           alignItems: "center",
         }}
       >
         <div>
           <h1
-            className="rd-display rd-display-xl"
+            className="rd-display rd-display-xl rd-hero-headline"
             style={{
               fontFamily: T.display,
-              fontSize: 124,
-              lineHeight: 0.92,
+              fontSize: "clamp(40px, 4.5vw, 84px)",
+              lineHeight: 0.95,
               color: T.ink,
               marginTop: 0,
               marginBottom: 0,
@@ -94,8 +99,25 @@ export function Hero({ dict }: { dict: Dict }) {
               },
             )}
           </h1>
+          {hero.tagline && (
+            <p
+              className="rd-hero-tagline"
+              style={{
+                marginTop: 24,
+                marginBottom: 0,
+                fontSize: 20,
+                lineHeight: 1.5,
+                fontWeight: 500,
+                color: T.dim2,
+                maxWidth: 460,
+                whiteSpace: "pre-line",
+              }}
+            >
+              {hero.tagline}
+            </p>
+          )}
         </div>
-        <HeroPhoto caption={hero.photoCaption} leg={hero.photoLeg} />
+        <HeroPhoto />
       </div>
 
       <div

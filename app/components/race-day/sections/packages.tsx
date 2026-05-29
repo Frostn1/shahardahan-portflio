@@ -148,6 +148,7 @@ export function Packages({ dict }: { dict: Dict }) {
             {main.includes.map((inc: string, j: number) => (
               <li
                 key={j}
+                className="rd-card-include"
                 style={{
                   fontSize: 16,
                   display: "flex",

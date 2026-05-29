@@ -122,7 +122,13 @@ export function Nav({ navDict }: { navDict: Dict }) {
           ))}
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+          <PrimaryBtn
+            onClick={() => openBooking()}
+            style={{ display: isMobile ? "none" : "inline-flex" }}
+          >
+            {navDict.cta} <Arrow size={12} color="#fff" />
+          </PrimaryBtn>
           <div
             role="button"
             onClick={() => setLang(lang === "en" ? "he" : "en")}
@@ -142,12 +148,6 @@ export function Nav({ navDict }: { navDict: Dict }) {
             <span style={{ color: T.dim }}>·</span>
             <span style={{ color: lang === "he" ? T.ink : T.dim }}>HE</span>
           </div>
-          <PrimaryBtn
-            onClick={() => openBooking()}
-            style={{ display: isMobile ? "none" : "inline-flex" }}
-          >
-            {navDict.cta} <Arrow size={12} color="#fff" />
-          </PrimaryBtn>
           <button
             className="rd-btn rd-show-mobile"
             onClick={() => setMenuOpen((o) => !o)}

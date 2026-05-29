@@ -111,6 +111,10 @@ body[dir="rtl"] .rd-mono {
 .rd-about-chips {
     display: none !important;
 }
+/* Headline: keep each line on one row so the headline is exactly two rows. */
+.rd-hero-headline span {
+    white-space: nowrap;
+}
 
 @media (max-width: 900px) {
     .rd-grid-2,
@@ -157,6 +161,19 @@ body[dir="rtl"] .rd-mono {
     .rd-hero-sub-line {
         white-space: normal !important;
     }
+    /* Headline stays on two lines: each line is nowrap (see base rule) and the
+       font scales to the viewport so the longest line just fits. Hebrew is
+       shorter and uses a narrower font, so it can run a bit larger. */
+    .rd-hero-headline.rd-display-xl {
+        font-size: clamp(28px, 7vw, 58px) !important;
+    }
+    body[dir="rtl"] .rd-hero-headline.rd-display-xl {
+        font-size: clamp(34px, 8.8vw, 78px) !important;
+    }
+    .rd-hero-tagline {
+        font-size: 16px !important;
+        max-width: none !important;
+    }
     .rd-coaching-row {
         grid-template-columns: 1fr !important;
         gap: 40px !important;
@@ -200,9 +217,11 @@ body[dir="rtl"] .rd-mono {
     .rd-offer-intro {
         font-size: 16px !important;
     }
-    /* Plan card "who": smaller on mobile so each line runs longer (fewer wraps). */
     .rd-card-who {
-        font-size: 15px !important;
+        font-size: 18px !important;
+    }
+    .rd-card-include {
+        font-size: 17px !important;
     }
     .rd-testi-divider {
         width: 40px;
@@ -226,19 +245,22 @@ body[dir="rtl"] .rd-mono {
     body {
         padding-bottom: 76px;
     }
+    /* Stats: stack into one column on mobile so each one-line stat
+       (e.g. "7× IRONMAN") gets full width instead of overflowing/overlapping. */
+    .rd-stats-grid {
+        grid-template-columns: 1fr !important;
+    }
+    .rd-stat {
+        border-inline-end: none !important;
+        padding: 22px 20px !important;
+    }
+    .rd-stat + .rd-stat {
+        border-top: 1px solid rgba(245, 243, 238, 0.12);
+    }
 }
 
 /* Phone-specific tuning (below the 900px tablet breakpoint). */
 @media (max-width: 600px) {
-    .rd-stat {
-        padding: 36px 6px !important;
-    }
-    .rd-stat-value {
-        font-size: 42px !important;
-    }
-    .rd-stat-label {
-        font-size: 13px !important;
-    }
     .rd-coaching-photo {
         min-height: 320px !important;
     }

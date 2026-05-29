@@ -110,6 +110,9 @@ export function Hero({ dict }: { dict: Dict }) {
                     {line.text}
                     {line.text && line.accent ? " " : null}
                     {line.accent && <span style={accentStyle}>{line.accent}</span>}
+                    {/* Real space between the (block) lines so the H1 text isn't
+                        read/extracted as one word (e.g. "הראשונהעד"). */}
+                    {i < hero.headline_lines.length - 1 ? " " : null}
                   </span>
                 );
               },

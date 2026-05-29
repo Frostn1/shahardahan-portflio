@@ -54,6 +54,8 @@ export default async function RootLayout(
 ) {
   const params = await props.params;
   const dictionary = await getDictionary(params.lang as Locale);
+  const baseUrl = "https://shahardahan.com";
+  const canonical = `${baseUrl}/${params.lang}`;
   return (
     <html
       lang={params.lang}
@@ -69,6 +71,12 @@ export default async function RootLayout(
           content={dictionary.meta.ogTitle ?? dictionary.meta.title}
         />
         <meta property="og:description" content={dictionary.meta.description} />
+        {/* Self-referencing canonical + hreflang so Google indexes /en and
+            /he as one bilingual page instead of flagging them duplicates. */}
+        <link rel="canonical" href={canonical} />
+        <link rel="alternate" hrefLang="en" href={`${baseUrl}/en`} />
+        <link rel="alternate" hrefLang="he" href={`${baseUrl}/he`} />
+        <link rel="alternate" hrefLang="x-default" href={`${baseUrl}/en`} />
       </head>
       <body
         className="antialiased min-h-screen w-full"

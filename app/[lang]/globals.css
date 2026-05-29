@@ -154,6 +154,10 @@ body[dir="rtl"] .rd-mono {
         grid-template-columns: 1fr !important;
         gap: 40px !important;
     }
+    /* Tighten the plan card's internal spacing on mobile. */
+    .rd-coaching-card {
+        gap: 18px !important;
+    }
     .rd-faq-grid {
         grid-template-columns: 1fr !important;
     }

@@ -17,6 +17,13 @@ body {
     padding: 0;
     font-family: var(--font-space-grotesk), system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
+    /* Kill the horizontal swipe rubberband: clip any sideways overflow and
+       disable horizontal overscroll so left/right finger drags don't move
+       the page. `clip` (not `hidden`) avoids making body a scroll container,
+       so the sticky nav and scroll-progress bar keep working. Vertical
+       scroll still behaves normally. */
+    overflow-x: clip;
+    overscroll-behavior-x: none;
 }
 
 body[dir="rtl"] {

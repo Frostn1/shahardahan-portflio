@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -c ' *)",
+      "Bash(grep -oE '[^>]\\\\{0,150\\\\}>FAQ<' /tmp/e.html)",
+      "Bash(grep -oE '<[^>]\\\\{0,80\\\\}>FAQ' /tmp/e.html)",
+      "Bash(python3)",
+      "Bash(curl -s -o /dev/null -w \"GET /he/book: %{http_code}\\\\n\" http://localhost:3000/he/book)",
+      "Bash(grep -nA 20 '\"process\":' app/locales/en.json)",
+      "Bash(grep -oE \"I'm Shahar\\\\. For twenty-three years[^\\\\\"]{0,80}|Multiple Epic Israel finishes|stepped away from it|rebuild it between aid stations|The programs I build for you\")",
+      "Bash(sips -g pixelWidth -g pixelHeight \"/Users/sdahan/Desktop/Screenshot 2026-05-28 at 1.58.58 PM.png\")",
+      "Bash(grep -oE \"\\(Copenhagen|BIKE LEG\\)[^<]{0,30}\")",
+      "Bash(grep -oE '<[^>]{0,200}>Copenhagen[^<]{0,40}')",
+      "Bash(sips -g pixelWidth -g pixelHeight /Users/sdahan/Documents/GitHub/shahardahan-portflio/public/shahar-swim.png)",
+      "Bash(curl -s -o /dev/null -w \"GET /shahar-swim.png: %{http_code}\\\\n\" http://localhost:3000/shahar-swim.png)"
+    ]
+  }
+}

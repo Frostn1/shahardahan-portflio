@@ -7,5 +7,5 @@ Allow: /
 Disallow: /_next/
 Disallow: /api/
 
-# Sitemap (update the URL with your actual domain)
-Sitemap: https://www.shahardahan.com/sitemap.xml
+# Sitemap (canonical domain is non-www, matching metadataBase + sitemap.ts)
+Sitemap: https://shahardahan.com/sitemap.xml

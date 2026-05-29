@@ -1,5 +1,6 @@
 import { i18n, Locale } from "../../i18n-config";
 import { getDictionary } from "../lib/get-dictionary";
+import { siteIdentityLd } from "../lib/structured-data";
 import "./globals.css";
 import { Metadata } from "next";
 import {
@@ -35,11 +36,12 @@ const heebo = Heebo({
 });
 
 export const metadata: Metadata = {
-  // Absolute base for generated metadata URLs (og:image, icon). Without this,
-  // Next emits http://localhost:3000/... which social scrapers can't fetch.
+  // Absolute base for generated metadata URLs (og:image, icon, twitter image).
+  // Without this, Next emits http://localhost:3000/... which social scrapers
+  // can't fetch. Title, description and OpenGraph tags are set per-locale in the
+  // manual <head> below — keeping them out of here avoids duplicate <title>/
+  // og:title tags (Next would otherwise emit its own copy).
   metadataBase: new URL("https://shahardahan.com"),
-  title: "Shahar Dahan",
-  description: "",
 };
 
 export async function generateStaticParams() {
@@ -83,19 +85,33 @@ export default async function RootLayout(
             `,
           }}
         />
-        <title>{dictionary.meta.title}</title>
+        <title>{`${dictionary.meta.title} | ${dictionary.navbar.subtitle}`}</title>
         <meta name="description" content={dictionary.meta.description} />
         <meta
           property="og:title"
           content={dictionary.meta.ogTitle ?? dictionary.meta.title}
         />
         <meta property="og:description" content={dictionary.meta.description} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:site_name" content="Shahar Dahan" />
+        <meta
+          property="og:locale"
+          content={params.lang === "he" ? "he_IL" : "en_US"}
+        />
         {/* Self-referencing canonical + hreflang so Google indexes /en and
             /he as one bilingual page instead of flagging them duplicates. */}
         <link rel="canonical" href={canonical} />
         <link rel="alternate" hrefLang="en" href={`${baseUrl}/en`} />
         <link rel="alternate" hrefLang="he" href={`${baseUrl}/he`} />
         <link rel="alternate" hrefLang="x-default" href={`${baseUrl}/en`} />
+        {/* Structured data: Person + ProfessionalService for rich results. */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(siteIdentityLd()),
+          }}
+        />
       </head>
       <body
         className="antialiased min-h-screen w-full"

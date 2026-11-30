@@ -24,7 +24,6 @@ export const FIELDS: Field[] = [
   { id: "age", type: "number", required: true, label: t("גיל (16+)", "Age (16+)") },
   { id: "parentName", type: "text", required: true, minorOnly: true, label: t("שם ההורה", "Parent's name") },
   { id: "parentEmail", type: "email", required: true, minorOnly: true, label: t("אימייל של ההורה", "Parent's email") },
-  { id: "location", type: "text", required: true, label: t("מקום מגורים", "Where do you live?") },
   {
     id: "target", type: "multi", required: true, label: t("מה היעד שלך?", "What's your goal?"),
     options: [

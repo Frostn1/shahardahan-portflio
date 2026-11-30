@@ -26,24 +26,7 @@ export const FIELDS: Field[] = [
   { id: "parentEmail", type: "email", required: true, minorOnly: true, label: t("אימייל של ההורה", "Parent's email") },
   { id: "location", type: "text", required: true, label: t("מקום מגורים", "Where do you live?") },
   {
-    id: "sport", type: "multi", required: true, label: t("מה הענף שלך?", "Your sport"),
-    options: [
-      o("tri", "טריאתלון", "Triathlon"),
-      o("road", "רכיבת כביש", "Road cycling"),
-      o("mtb", "אופני שטח", "MTB"),
-    ],
-  },
-  {
-    id: "level", type: "single", required: true, label: t("איפה אתה היום?", "Where are you today?"),
-    options: [
-      o("beginner", "מתחיל", "Beginner"),
-      o("training", "מתאמן בלי תחרויות", "I train but don't race"),
-      o("raced", "כבר התחריתי", "I've raced before"),
-      o("regular", "מתחרה קבוע", "I race regularly"),
-    ],
-  },
-  {
-    id: "target", type: "multi", required: true, label: t("לאן אתה מכוון?", "What are you aiming for?"),
+    id: "target", type: "multi", required: true, label: t("מה היעד שלך?", "What's your goal?"),
     options: [
       o("short", "ספרינט או אולימפי", "Sprint or Olympic"),
       o("half", "חצי איש ברזל (70.3)", "70.3"),
@@ -51,16 +34,7 @@ export const FIELDS: Field[] = [
       o("road", "מרוץ כביש או גראן פונדו", "Road race or gran fondo"),
       o("mtb", "מרתון MTB או מרוץ שלבים", "MTB marathon or stage race"),
       o("unsure", "עוד לא החלטתי", "Not sure yet"),
-    ],
-  },
-  { id: "race", type: "text", label: t("שם התחרות והתאריך, אם יש", "Race name and date, if you have one") },
-  {
-    id: "goal", type: "single", required: true, label: t("מה המטרה?", "Main goal"),
-    options: [
-      o("finish", "לסיים את הראשונה שלי", "Finish my first"),
-      o("improve", "לשפר תוצאה", "Improve my result"),
-      o("podium", "פודיום או כרטיס לאליפות", "Podium or championship qualification"),
-      o("return", "לחזור אחרי הפסקה או פציעה", "Come back after a break or injury"),
+      o("other", "אחר", "Other"),
     ],
   },
   { id: "why", type: "textarea", required: true, label: t("למה זה חשוב לך, ולמה עכשיו?", "Why does this matter to you, and why now?") },

@@ -423,6 +423,25 @@ body[dir="rtl"] .rd-input {
     font-family: var(--font-heebo), sans-serif;
 }
 
+.rd-choice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 9px 0;
+    font-size: 16px;
+    line-height: 1.4;
+    cursor: pointer;
+}
+.rd-choice input {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    accent-color: #ff5c16;
+}
+.rd-choice[data-bad="true"] input {
+    outline: 1px solid #ff5c16;
+}
+
 @keyframes rd-marquee {
     from {
         transform: translateX(0);

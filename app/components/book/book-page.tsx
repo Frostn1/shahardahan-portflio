@@ -3,7 +3,7 @@
 import Cal, { getCalApi } from "@calcom/embed-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { Locale } from "../../../i18n-config";
 import { T } from "../race-day/theme";
 
@@ -21,11 +21,22 @@ export function BookPage({ lang, dict }: { lang: Locale; dict: any }) {
   const en = lang === "en";
   const searchParams = useSearchParams();
 
+  // Set by the application form. Read before the calendar mounts, because the
+  // Cal embed takes its prefill only once.
+  const [stored, setStored] = useState<Record<string, string> | null>(null);
+  useEffect(() => {
+    let saved: Record<string, string> = {};
+    try {
+      saved = JSON.parse(sessionStorage.getItem("book-prefill") ?? "{}");
+    } catch {}
+    setStored(saved);
+  }, []);
+
   const prefill = useMemo(() => {
     const out: Record<string, string> = {};
-    const name = searchParams.get("name");
-    const email = searchParams.get("email");
-    const phone = searchParams.get("phone");
+    const name = searchParams.get("name") ?? stored?.name;
+    const email = searchParams.get("email") ?? stored?.email;
+    const phone = searchParams.get("phone") ?? stored?.phone;
     const plan = searchParams.get("plan");
     if (name) out.name = name;
     if (email) out.email = email;
@@ -37,7 +48,7 @@ export function BookPage({ lang, dict }: { lang: Locale; dict: any }) {
     }
     if (plan) out.notes = plan;
     return out;
-  }, [searchParams]);
+  }, [searchParams, stored]);
 
   useEffect(() => {
     document.body.dir = lang === "he" ? "rtl" : "ltr";
@@ -184,12 +195,14 @@ export function BookPage({ lang, dict }: { lang: Locale; dict: any }) {
           minHeight: 700,
         }}
       >
-        <Cal
-          namespace="30min"
-          calLink={CAL_LINK[lang]}
-          style={{ width: "100%", height: "100%", minHeight: 700, overflow: "scroll" }}
-          config={{ layout: "month_view", ...prefill }}
-        />
+        {stored && (
+          <Cal
+            namespace="30min"
+            calLink={CAL_LINK[lang]}
+            style={{ width: "100%", height: "100%", minHeight: 700, overflow: "scroll" }}
+            config={{ layout: "month_view", ...prefill }}
+          />
+        )}
       </div>
     </div>
   );

@@ -26,7 +26,7 @@ function getLocale(request: NextRequest): string | undefined {
 
 // Static assets in /public (file extensions) should bypass i18n routing.
 const STATIC_FILE_RE =
-  /\.(png|jpg|jpeg|svg|gif|webp|ico|css|js|txt|xml|mp4|webm|woff2?|ttf|otf)$/i;
+  /\.(png|jpg|jpeg|svg|gif|webp|ico|css|js|txt|xml|pdf|mp4|webm|woff2?|ttf|otf)$/i;
 
 export function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;

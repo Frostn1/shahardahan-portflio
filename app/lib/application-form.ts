@@ -1,0 +1,164 @@
+// Lead application form: single source of truth for the page and the API route.
+import type { Locale } from "../../i18n-config";
+
+type Text = Record<Locale, string>;
+export type Option = { id: string; label: Text };
+export type Field = {
+  id: string;
+  label: Text;
+  type: "text" | "email" | "tel" | "number" | "textarea" | "single" | "multi";
+  required?: boolean;
+  options?: Option[];
+  autoComplete?: string;
+};
+
+const t = (he: string, en: string): Text => ({ he, en });
+const o = (id: string, he: string, en: string): Option => ({ id, label: t(he, en) });
+
+export const FIELDS: Field[] = [
+  { id: "name", type: "text", required: true, autoComplete: "name", label: t("שם מלא", "Full name") },
+  { id: "email", type: "email", required: true, autoComplete: "email", label: t("אימייל", "Email") },
+  { id: "phone", type: "tel", required: true, autoComplete: "tel", label: t("וואטסאפ", "WhatsApp / phone") },
+  { id: "age", type: "number", required: true, label: t("גיל", "Age") },
+  { id: "location", type: "text", required: true, label: t("עיר / מדינה", "City / country") },
+  { id: "social", type: "text", label: t("אינסטגרם או Strava", "Instagram or Strava") },
+  { id: "occupation", type: "text", required: true, label: t("עיסוק", "Occupation") },
+  {
+    id: "sport", type: "multi", required: true, label: t("מה הענף שלך?", "Your sport"),
+    options: [
+      o("tri", "טריאתלון", "Triathlon"),
+      o("road", "רכיבת כביש", "Road cycling"),
+      o("mtb", "אופני שטח", "MTB"),
+    ],
+  },
+  {
+    id: "level", type: "single", required: true, label: t("איפה אתה היום?", "Where are you today?"),
+    options: [
+      o("beginner", "מתחיל", "Beginner"),
+      o("training", "מתאמן בלי תחרויות", "I train but don't race"),
+      o("raced", "כבר התחריתי", "I've raced before"),
+      o("regular", "מתחרה קבוע", "I race regularly"),
+    ],
+  },
+  {
+    id: "target", type: "multi", required: true, label: t("לאן אתה מכוון?", "What are you aiming for?"),
+    options: [
+      o("short", "ספרינט או אולימפי", "Sprint or Olympic"),
+      o("half", "חצי איש ברזל (70.3)", "70.3"),
+      o("full", "איש ברזל", "Ironman"),
+      o("road", "מרוץ כביש או גראן פונדו", "Road race or gran fondo"),
+      o("mtb", "מרתון MTB או מרוץ שלבים", "MTB marathon or stage race"),
+      o("unsure", "עוד לא החלטתי", "Not sure yet"),
+    ],
+  },
+  { id: "race", type: "text", label: t("שם התחרות והתאריך, אם יש", "Race name and date, if you have one") },
+  {
+    id: "goal", type: "single", required: true, label: t("מה המטרה?", "Main goal"),
+    options: [
+      o("finish", "לסיים את הראשונה שלי", "Finish my first"),
+      o("improve", "לשפר תוצאה", "Improve my result"),
+      o("podium", "פודיום או כרטיס לאליפות", "Podium or championship qualification"),
+      o("return", "לחזור אחרי הפסקה או פציעה", "Come back after a break or injury"),
+    ],
+  },
+  { id: "why", type: "textarea", required: true, label: t("למה זה חשוב לך, ולמה עכשיו?", "Why does this matter to you, and why now?") },
+  {
+    id: "hours", type: "single", required: true,
+    label: t("כמה שעות בשבוע אתה יכול להתאמן באמת?", "Hours per week you can really train"),
+    options: [
+      o("4", "עד 4", "Up to 4"),
+      o("5-7", "5-7", "5-7"),
+      o("8-10", "8-10", "8-10"),
+      o("11+", "11+", "11+"),
+    ],
+  },
+  { id: "coach", type: "textarea", label: t("עבדת עם מאמן? מה עבד ומה לא?", "Worked with a coach before? What worked, what didn't?") },
+  {
+    id: "invest", type: "single", required: true,
+    label: t("ליווי אישי הוא השקעה חודשית קבועה. איפה אתה?", "1:1 coaching is an ongoing monthly investment. Where are you?"),
+    options: [
+      o("ready", "מוכן להשקיע ולהתחיל", "Ready to invest and start"),
+      o("talk", "מוכן, אחרי שנדבר", "Ready, after we talk"),
+      o("notyet", "עדיין לא", "Not yet"),
+    ],
+  },
+  { id: "notes", type: "textarea", label: t("משהו נוסף שחשוב שאדע?", "Anything else I should know?") },
+];
+
+export type Answers = Record<string, string | string[]>;
+
+export const MAX_TEXT = 1500;
+
+/** Returns the ids of invalid fields. Used in the browser and on the server. */
+export function invalidFields(a: Answers): string[] {
+  return FIELDS.filter((f) => {
+    const v = a[f.id];
+    if (f.type === "multi") {
+      const list = Array.isArray(v) ? v : [];
+      return (f.required && !list.length) || list.some((x) => !f.options!.some((op) => op.id === x));
+    }
+    const s = typeof v === "string" ? v.trim() : "";
+    if (!s) return !!f.required;
+    if (s.length > MAX_TEXT) return true;
+    if (f.type === "single") return !f.options!.some((op) => op.id === s);
+    if (f.type === "email") return !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
+    if (f.type === "tel") return s.replace(/\D/g, "").length < 7;
+    if (f.type === "number") return !/^\d{1,3}$/.test(s) || +s < 10 || +s > 100;
+    return false;
+  }).map((f) => f.id);
+}
+
+/** Flat row for the sheet: option labels always in Hebrew, so it sorts as one list. */
+export function toRow(a: Answers): Record<string, string> {
+  return Object.fromEntries(
+    FIELDS.map((f) => {
+      const v = a[f.id];
+      const ids = Array.isArray(v) ? v : [v ?? ""];
+      const value = f.options
+        ? ids.map((id) => f.options!.find((op) => op.id === id)?.label.he ?? "").join(", ")
+        : String(v ?? "").trim();
+      return [f.label.he, value];
+    }),
+  );
+}
+
+export const COPY: Record<Locale, Record<string, string>> = {
+  he: {
+    h: "בוא נבדוק אם אנחנו מתאימים",
+    intro: "אני עובד עם מספר מצומצם של ספורטאים. 2 דקות למלא, ואחזור אליך אישית.",
+    back: "חזרה",
+    multi: "אפשר לבחור כמה",
+    consent: "קראתי את מדיניות הפרטיות ומאשר שיחזרו אליי לגבי הפנייה.",
+    privacy: "מדיניות הפרטיות",
+    marketing: "אשמח לקבל גם טיפים ועדכונים.",
+    submit: "שלח",
+    sending: "שולח...",
+    invalid: "חסר פרט או שמשהו לא תקין בשדה המסומן.",
+    failed: "השליחה לא הצליחה והתשובות לא נשמרו. נסה שוב או כתוב לי בוואטסאפ.",
+    fitH: "קיבלתי, תודה.",
+    fitP: "בחר זמן לשיחת היכרות של 30 דק'.",
+    fitCta: "לבחירת זמן",
+    laterH: "תודה על הכנות.",
+    laterP: "בינתיים הנה מדריך התדלוק שלי, במתנה.",
+    laterCta: "להורדת המדריך",
+  },
+  en: {
+    h: "Let's see if we're a fit",
+    intro: "I work with a small number of athletes. It takes 2 minutes, and I'll get back to you personally.",
+    back: "Back",
+    multi: "Choose any",
+    consent: "I've read the privacy policy and agree to be contacted about my application.",
+    privacy: "Privacy policy",
+    marketing: "Send me training tips and updates too.",
+    submit: "Apply",
+    sending: "Sending...",
+    invalid: "Something is missing or invalid in the marked field.",
+    failed: "Sending failed and your answers were not saved. Try again or message me on WhatsApp.",
+    fitH: "Got it, thank you.",
+    fitP: "Pick a time for a 30-minute intro call.",
+    fitCta: "Pick a time",
+    laterH: "Thanks for being honest.",
+    laterP: "Here's my fueling guide, on me.",
+    laterCta: "Get the guide",
+  },
+};

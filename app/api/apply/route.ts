@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { Answers, invalidFields, toRow } from "../../lib/application-form";
+import { Answers, invalidFields, toRow, isMinor, parentRow } from "../../lib/application-form";
 
 // Forwards a lead application to the private Google Sheet (Apps Script web app).
 // Needs LEADS_WEBHOOK_URL and LEADS_WEBHOOK_SECRET on the worker. Answers "ok"
@@ -28,6 +28,9 @@ export async function POST(req: Request) {
   if (bad.length) return fail(422, "invalid", bad);
   if (body.consent !== true) return fail(422, "consent", ["consent"]);
 
+  const minor = isMinor(answers);
+  if (minor && body.parentOk !== true) return fail(422, "parent", ["parentOk"]);
+
   const url = process.env.LEADS_WEBHOOK_URL;
   const secret = process.env.LEADS_WEBHOOK_SECRET;
   if (!url || !secret) return fail(503, "not_configured");
@@ -41,9 +44,10 @@ export async function POST(req: Request) {
         secret,
         row: {
           ...toRow(answers),
-          "אישור דיוור": body.marketing === true ? "כן" : "לא",
+          "אישור דיוור": body.marketing === true && !minor ? "כן" : "לא",
           "שפה": body.lang === "en" ? "en" : "he",
           "מקור": typeof body.src === "string" ? body.src.slice(0, 60) : "",
+          ...parentRow(answers),
         },
       }),
     });

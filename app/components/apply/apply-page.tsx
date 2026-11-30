@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { Locale } from "../../../i18n-config";
-import { Answers, COPY, Field, FIELDS, invalidFields, MAX_TEXT } from "../../lib/application-form";
+import { Answers, COPY, Field, FIELDS, invalidFields, isMinor, MAX_TEXT } from "../../lib/application-form";
 import { T } from "../race-day/theme";
 
 const WHATSAPP = "https://wa.me/972525216872";
@@ -25,10 +25,13 @@ export function ApplyPage({ lang, dict }: { lang: Locale; dict: any }) {
   const router = useRouter();
   const [answers, setAnswers] = useState<Answers>({});
   const [consent, setConsent] = useState(false);
+  const [parentOk, setParentOk] = useState(false);
   const [marketing, setMarketing] = useState(false);
   const [company, setCompany] = useState("");
   const [bad, setBad] = useState<string[]>([]);
   const [status, setStatus] = useState<"idle" | "sending" | "failed" | "fit" | "later">("idle");
+
+  const minor = isMinor(answers);
 
   useEffect(() => {
     document.body.dir = lang === "he" ? "rtl" : "ltr";
@@ -43,7 +46,7 @@ export function ApplyPage({ lang, dict }: { lang: Locale; dict: any }) {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (status === "sending") return;
-    const errors = [...invalidFields(answers), ...(consent ? [] : ["consent"])];
+    const errors = [...invalidFields(answers), ...(minor && !parentOk ? ["parentOk"] : []), ...(consent ? [] : ["consent"])];
     setBad(errors);
     if (errors.length) {
       document.getElementById(`f-${errors[0]}`)?.scrollIntoView({ block: "center" });
@@ -54,7 +57,7 @@ export function ApplyPage({ lang, dict }: { lang: Locale; dict: any }) {
       const res = await fetch("/api/apply", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ answers, consent, marketing, lang, src, company }),
+        body: JSON.stringify({ answers, consent, parentOk, marketing: marketing && !minor, lang, src, company }),
       });
       const out = (await res.json()) as { ok?: boolean };
       if (!res.ok || !out.ok) throw new Error("failed");
@@ -103,7 +106,7 @@ export function ApplyPage({ lang, dict }: { lang: Locale; dict: any }) {
         {done ? (
           <div role="status">
             <h1 className="rd-display" style={h1}>{status === "fit" ? c.fitH : c.laterH}</h1>
-            <p style={lead}>{status === "fit" ? c.fitP : c.laterP}</p>
+            <p style={lead}>{status === "fit" ? (minor ? c.minorFitP : c.fitP) : c.laterP}</p>
             {status === "fit" ? (
               <button type="button" className="rd-btn" style={btn} onClick={book}>{c.fitCta}</button>
             ) : (
@@ -115,7 +118,7 @@ export function ApplyPage({ lang, dict }: { lang: Locale; dict: any }) {
             <h1 className="rd-display" style={h1}>{c.h}</h1>
             <p style={lead}>{c.intro}</p>
             <form onSubmit={submit} noValidate>
-              {FIELDS.map((f) => (
+              {FIELDS.filter((f) => minor || !f.minorOnly).map((f) => (
                 <FieldRow key={f.id} f={f} lang={lang} value={answers[f.id]} bad={bad.includes(f.id)} onChange={(v) => set(f.id, v)} />
               ))}
 
@@ -125,15 +128,23 @@ export function ApplyPage({ lang, dict }: { lang: Locale; dict: any }) {
 
               <div id="f-consent" style={{ marginTop: 36 }}>
                 <p style={{ color: T.dim2, fontSize: 14, lineHeight: 1.6, margin: "0 0 14px" }}>{c.notice}</p>
+                {minor && (
+                  <label id="f-parentOk" className="rd-choice" data-bad={bad.includes("parentOk")}>
+                    <input type="checkbox" checked={parentOk} onChange={(e) => { setParentOk(e.target.checked); setBad((b) => b.filter((x) => x !== "parentOk")); }} />
+                    <span>{c.parentOk} <span style={{ color: T.accent }}>*</span></span>
+                  </label>
+                )}
                 <label className="rd-choice" data-bad={bad.includes("consent")}>
                   <input type="checkbox" checked={consent} onChange={(e) => { setConsent(e.target.checked); setBad((b) => b.filter((x) => x !== "consent")); }} />
                   <span>{c.consent} <span style={{ color: T.accent }}>*</span></span>
                 </label>
                 <a href={`/${lang}/privacy-policy`} target="_blank" rel="noopener" style={{ color: T.dim2, fontSize: 14, textDecoration: "underline" }}>{c.privacy}</a>
-                <label className="rd-choice" style={{ marginTop: 10 }}>
-                  <input type="checkbox" checked={marketing} onChange={(e) => setMarketing(e.target.checked)} />
-                  <span>{c.marketing}</span>
-                </label>
+                {!minor && (
+                  <label className="rd-choice" style={{ marginTop: 10 }}>
+                    <input type="checkbox" checked={marketing} onChange={(e) => setMarketing(e.target.checked)} />
+                    <span>{c.marketing}</span>
+                  </label>
+                )}
               </div>
 
               <div role="alert" style={{ color: T.accent, marginTop: 20, minHeight: 24 }}>

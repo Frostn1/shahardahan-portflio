@@ -8,6 +8,8 @@ export type Field = {
   label: Text;
   type: "text" | "email" | "tel" | "number" | "textarea" | "single" | "multi";
   required?: boolean;
+  /** Asked only when the applicant is 16-17. */
+  minorOnly?: boolean;
   options?: Option[];
   autoComplete?: string;
 };
@@ -20,6 +22,8 @@ export const FIELDS: Field[] = [
   { id: "email", type: "email", required: true, autoComplete: "email", label: t("אימייל", "Email") },
   { id: "phone", type: "tel", required: true, autoComplete: "tel", label: t("נייד", "Mobile") },
   { id: "age", type: "number", required: true, label: t("גיל (16+)", "Age (16+)") },
+  { id: "parentName", type: "text", required: true, minorOnly: true, label: t("שם ההורה", "Parent's name") },
+  { id: "parentEmail", type: "email", required: true, minorOnly: true, label: t("אימייל של ההורה", "Parent's email") },
   { id: "location", type: "text", required: true, label: t("מקום מגורים", "Where do you live?") },
   {
     id: "sport", type: "multi", required: true, label: t("מה הענף שלך?", "Your sport"),
@@ -77,9 +81,16 @@ export type Answers = Record<string, string | string[]>;
 
 export const MAX_TEXT = 1500;
 
+export function isMinor(a: Answers): boolean {
+  const s = typeof a.age === "string" ? a.age.trim() : "";
+  return s === "16" || s === "17";
+}
+
 /** Returns the ids of invalid fields. Used in the browser and on the server. */
 export function invalidFields(a: Answers): string[] {
+  const minor = isMinor(a);
   return FIELDS.filter((f) => {
+    if (f.minorOnly && !minor) return false;
     const v = a[f.id];
     if (f.type === "multi") {
       const list = Array.isArray(v) ? v : [];
@@ -99,7 +110,7 @@ export function invalidFields(a: Answers): string[] {
 /** Flat row for the sheet: option labels always in Hebrew, so it sorts as one list. */
 export function toRow(a: Answers): Record<string, string> {
   return Object.fromEntries(
-    FIELDS.map((f) => {
+    FIELDS.filter((f) => !f.minorOnly).map((f) => {
       const v = a[f.id];
       const ids = Array.isArray(v) ? v : [v ?? ""];
       const value = f.options
@@ -110,6 +121,17 @@ export function toRow(a: Answers): Record<string, string> {
   );
 }
 
+/** Appended after every other column, so older rows in the sheet stay aligned. */
+export function parentRow(a: Answers): Record<string, string> {
+  const minor = isMinor(a);
+  const val = (id: string) => (minor ? String(a[id] ?? "").trim() : "");
+  return {
+    "שם ההורה": val("parentName"),
+    "אימייל ההורה": val("parentEmail"),
+    "אישור הורה": minor ? "סומן" : "",
+  };
+}
+
 export const COPY: Record<Locale, Record<string, string>> = {
   he: {
     h: "בוא נבדוק אם אנחנו מתאימים",
@@ -117,6 +139,8 @@ export const COPY: Record<Locale, Record<string, string>> = {
     back: "חזרה",
     multi: "אפשר לבחור כמה",
     notice: "אין חובה חוקית למסור את הפרטים, אבל בלי שדות החובה לא אוכל לטפל בפנייה. המידע נמצא אצלי, שחר דהן, ונשמר ב-Google (Sheets ו-Gmail). הוא משמש ליצירת קשר ולבדיקת התאמה לליווי. אפשר לעיין במידע, לתקן או לבקש למחוק: coach@shahardahan.com. אל תכתוב כאן מידע רפואי.",
+    parentOk: "ההורה שלי קרא את הפרטים כאן ומסכים שאשלח את הפנייה ושיחזרו לשנינו.",
+    minorFitP: "בחר זמן לשיחת היכרות של 30 דק', יחד עם ההורה.",
     consent: "קראתי את מדיניות הפרטיות ומאשר שיחזרו אליי לגבי הפנייה.",
     privacy: "מדיניות הפרטיות",
     marketing: "אשמח לקבל גם טיפים ועדכונים.",
@@ -137,6 +161,8 @@ export const COPY: Record<Locale, Record<string, string>> = {
     back: "Back",
     multi: "Choose any",
     notice: "You have no legal duty to share this, but I can't handle your application without the required fields. I, Shahar Dahan, hold the information and store it with Google (Sheets and Gmail). It's used to contact you and check if coaching is a fit. To see, correct or delete it: coach@shahardahan.com. Please don't include medical details here.",
+    parentOk: "My parent has read this page and agrees that I send this application and that both of us may be contacted.",
+    minorFitP: "Pick a time for a 30-minute intro call, together with your parent.",
     consent: "I've read the privacy policy and agree to be contacted about my application.",
     privacy: "Privacy policy",
     marketing: "Send me training tips and updates too.",

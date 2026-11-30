@@ -52,9 +52,8 @@ export function RaceDay({
       lang,
       setLang,
       openBooking: () => {
-        // Book Intro Call CTAs always open a clean /book — no prefill.
-        // The Apply form is the only path that intentionally prefills.
-        router.push(`/${lang}/book`);
+        // Intro-call CTAs go through the questionnaire, which leads to /book.
+        router.push(`/${lang}/apply?src=site`);
       },
     }),
     [lang, router],

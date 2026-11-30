@@ -18,11 +18,6 @@ export const LEGAL_CONTACT = {
   whatsappDigits: "972525216872",
 };
 
-export const DRAFT_NOTE = "טיוטה לבדיקה משפטית — אינו ייעוץ משפטי";
-
-// Replaced by the client before publishing. [VERIFY] set a real date.
-export const EFFECTIVE_DATE = "{{EFFECTIVE_DATE}}";
-
 export type LegalLink = { label: string; url: string; note?: string };
 export type LegalSection = {
   heading: string;
@@ -251,8 +246,7 @@ export const privacyPolicyEn: LegalDoc = {
 
 export const coachingTerms: LegalDoc = {
   title: "תקנון ואחריות",
-  draftNote: DRAFT_NOTE,
-  effectiveLabel: `בתוקף מתאריך: ${EFFECTIVE_DATE}`,
+  effectiveLabel: "בתוקף מתאריך: 30 בנובמבר 2026",
   intro:
     'תקנון זה מסדיר את השימוש בשירותי האימון והליווי של שחר דהן ("המאמן"). עצם ההתקשרות וקבלת השירות מהווים הסכמה לתנאים שלהלן. אנא קראו אותם בעיון — במיוחד את הסעיפים שעניינם בריאות, מודעות לסיכון ואחריות.',
   sections: [
@@ -324,4 +318,71 @@ export const coachingTerms: LegalDoc = {
     `אימייל: ${LEGAL_CONTACT.email}`,
     `וואטסאפ: ${LEGAL_CONTACT.whatsappDisplay}`,
   ],
+};
+
+// English version of the coaching terms. Keep in step with the Hebrew above.
+export const coachingTermsEn: LegalDoc = {
+  title: "Terms and Liability",
+  effectiveLabel: "Effective date: November 30, 2026",
+  intro:
+    'These terms govern the use of the coaching services of Shahar Dahan ("the coach"). Engaging the coach and receiving the service constitutes agreement to the terms below. Please read them carefully, especially the sections on health, awareness of risk and liability.',
+  sections: [
+    {
+      heading: "The service",
+      items: [
+        "The service is personal coaching, guidance and support in endurance, fitness and performance (triathlon, running, road cycling and mountain biking), including building plans in TrainingPeaks and ongoing follow-up.",
+        "The service is not medical treatment, physiotherapy or medical diagnosis. The coach is a certified coach, not a doctor, physiotherapist or medical professional, and the guidance is general fitness and endurance guidance only.",
+      ],
+    },
+    {
+      heading: "Health and medical advice",
+      paragraphs: [
+        "Before starting any training plan you must consult a doctor, get clearance to train and make sure you are medically fit.",
+        "This is especially important when returning from injury, after surgery or when you have a medical condition. Coaching does not replace medical rehabilitation, physiotherapy or the instructions of the medical team treating you. Always follow the instructions of your doctor or physiotherapist.",
+        "You must tell the coach about any limitation, injury, pain or change in your health. At any worrying sign, such as pain, dizziness or shortness of breath, stop immediately and seek medical care.",
+      ],
+    },
+    {
+      heading: "Awareness of risk",
+      paragraphs: [
+        "Endurance activity (triathlon, running, swimming, road cycling and mountain biking) carries an inherent risk of injury and, in rare cases, serious harm.",
+        "The athlete understands these risks, chooses to train of their own free will and at their own responsibility alone, and declares that they are medically fit for the activity.",
+      ],
+    },
+    {
+      heading: "Limitation of liability and indemnity",
+      paragraphs: [
+        "The coach will not be liable for any damage, injury, loss or expense arising from taking part in training, following the plan or relying on the guidance, except where the law does not allow liability to be limited.",
+        "The athlete agrees to indemnify the coach for any third-party claim or demand arising from use of the service contrary to these terms or to the guidance given.",
+        "Nothing here takes away from rights that cannot be waived by law.",
+      ],
+    },
+    {
+      heading: "Booking, cancellations and no-shows",
+      items: [
+        "Calls and meetings are booked through Cal.com.",
+        "To cancel or reschedule, give reasonable notice in advance (for example, at least 24 hours before).",
+        "Not showing up without notice may count as having used the meeting.",
+        "The site takes no online payments. If a service has been paid for, the refund policy will be set in the agreement between the parties.",
+      ],
+    },
+    {
+      heading: "Content and intellectual property",
+      paragraphs: [
+        "The training plans, materials and content provided are the property of the coach and are for your personal use only. They may not be passed on, copied or shared without prior written approval.",
+      ],
+    },
+    {
+      heading: "Changes to these terms",
+      paragraphs: ["The coach may update these terms from time to time. The updated version will be posted on this page."],
+    },
+    {
+      heading: "Governing law and jurisdiction",
+      paragraphs: [
+        "These terms and the engagement are governed by the laws of the State of Israel, and the competent courts in Israel have exclusive jurisdiction.",
+      ],
+    },
+  ],
+  contactHeading: "Contact",
+  contactLines: [`Email: ${LEGAL_CONTACT.email}`, `WhatsApp: ${LEGAL_CONTACT.whatsappDisplay}`],
 };

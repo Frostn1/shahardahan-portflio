@@ -2,8 +2,7 @@ import type { LegalDoc } from "../../lib/legal-content";
 import { T } from "../race-day/theme";
 
 // Renders a legal document (privacy / terms) as readable RTL Hebrew.
-// Defaults to RTL Hebrew + Heebo, even on the /en route (terms are Hebrew only);
-// pass lang="en" for a document that has an English version.
+// RTL Hebrew + Heebo by default; pass lang="en" for the English version.
 export function LegalDocument({ doc, lang = "he" }: { doc: LegalDoc; lang?: "he" | "en" }) {
   return (
     <main

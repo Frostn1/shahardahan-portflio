@@ -422,7 +422,7 @@ export const consumerHealthData: LegalDoc = {
         "Training platforms: TrainingPeaks.",
         "Messaging and video-call providers, such as WhatsApp.",
         "Email, document and storage providers, such as Google.",
-        "AI software providers used to help analyze training data and draft messages.",
+        "Software providers that help analyze training data and prepare messages.",
         "Authorities, where the law requires it.",
       ],
     },
@@ -438,8 +438,8 @@ export const consumerHealthData: LegalDoc = {
     {
       heading: "How to use them",
       paragraphs: [
-        "Write to coach@shahardahan.com with the subject \"Health data request\". You will get an answer within 45 days of your request; this may be extended once by 45 days with an explanation. It is free up to twice a year. You may be asked for information to confirm your identity.",
-        "If a request is refused, you can appeal by writing to the same address with the subject \"Health data appeal\". You will get a written answer within 45 days.",
+        "Write to coach@shahardahan.com with the subject \"Health data request\". You may be asked for information to confirm your identity.",
+        "If a request is refused, you can appeal by writing to the same address with the subject \"Health data appeal\". You will get a written answer.",
       ],
       links: [{ label: "If an appeal is denied, you can complain to the Washington State Attorney General", url: "https://www.atg.wa.gov/file-complaint" }],
     },

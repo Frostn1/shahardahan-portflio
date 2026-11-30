@@ -47,7 +47,7 @@ export const privacyPolicy: LegalDoc = {
         "שם וטלפון — כשאתם פונים אליי בוואטסאפ או משאירים פרטים ליצירת קשר.",
         "פרטי תיאום פגישה — שם, אימייל וטלפון שאתם מזינים במערכת קביעת הפגישות Cal.com בעת קביעת שיחת היכרות.",
         "נתוני אימון וביצועים — תוכניות אימון, נתוני אימונים, דופק, עומסים ומידע גופני רלוונטי, הנשמרים בפלטפורמת TrainingPeaks לצורך בניית התוכנית והליווי.",
-        "שאלון התאמה באתר — שם, אימייל, טלפון, גיל, מקום מגורים, רקע ספורטיבי, מטרות ותשובות נוספות שתבחרו למסור. התשובות נשמרות ב-Google Sheets ונשלחות אליי באימייל. אין חובה חוקית למסור אותן, אך בלי שדות החובה לא אוכל לטפל בפנייה.",
+        "שאלון התאמה באתר — שם, אימייל, טלפון, גיל, מקום מגורים, רקע ספורטיבי, מטרות ותשובות נוספות שתבחרו למסור. התשובות נשמרות ב-Google Sheets ונשלחות אליי באימייל, אצל ספקים מחוץ לישראל, כולל בארה\"ב. אין חובה חוקית למסור אותן, אך בלי שדות החובה לא אוכל לטפל בפנייה.",
         "גיל 16-17: הפנייה דורשת הסכמת הורה. נשמרים גם שם ההורה והאימייל שלו, ליצירת קשר לגבי הפנייה, ולא נשלח דיוור. הורה יכול לעיין במידע, לתקנו או לבקש למחוק אותו: coach@shahardahan.com. השאלון אינו מיועד למי שטרם מלאו לו 16.",
         "דיוור (טיפים ועדכונים) נשלח רק למי שאישר זאת בנפרד. אפשר להסיר את עצמכם בכל עת באמצעות הקישור או הכתובת שבהודעה, או בפנייה ל-coach@shahardahan.com.",
         "תכתובות — הודעות וואטסאפ, אימייל ופרטים שתבחרו לשתף לצורך הליווי.",
@@ -171,7 +171,7 @@ export const privacyPolicyEn: LegalDoc = {
         "Name and phone number: when you contact me on WhatsApp or leave your details.",
         "Booking details: the name, email and phone number you enter in Cal.com when you book an intro call.",
         "Training and performance data: training plans, workout data, heart rate, training load and relevant physical information, kept in TrainingPeaks to build your plan and coach you.",
-        "Application form on the site: name, email, phone, age, where you live, sports background, goals and any other answers you choose to give. Answers are stored in Google Sheets and sent to me by email. You have no legal duty to provide them, but I can't handle your application without the required fields.",
+        "Application form on the site: name, email, phone, age, where you live, sports background, goals and any other answers you choose to give. Answers are stored in Google Sheets and sent to me by email, with providers outside Israel, including in the US. You have no legal duty to provide them, but I can't handle your application without the required fields.",
         "Ages 16-17: a parent must agree to the application. The parent's name and email are also kept, to contact them about the application, and no marketing is sent. A parent may ask to see, correct or delete the information: coach@shahardahan.com. The form is not meant for anyone under 16.",
         "Marketing emails (tips and updates) are sent only if you separately agreed. You can unsubscribe at any time using the link or address in the message, or by writing to coach@shahardahan.com.",
         "Correspondence: WhatsApp messages, emails and details you choose to share for coaching.",
@@ -271,14 +271,15 @@ export const coachingTerms: LegalDoc = {
       heading: "הצהרת מודעות לסיכון",
       paragraphs: [
         "פעילות סיבולת — טריאתלון, ריצה, שחייה, רכיבת כביש ואופני שטח — כרוכה בסיכון מובנה לפציעה, ובמקרים נדירים אף לפגיעה חמורה.",
-        "המתאמן מבין סיכונים אלה, בוחר להתאמן מרצונו החופשי ועל אחריותו בלבד, ומצהיר כי הוא כשיר מבחינה רפואית לבצע את הפעילות.",
+        "המתאמן מבין סיכונים אלה, בוחר להתאמן מרצונו החופשי ומצהיר כי הוא כשיר מבחינה רפואית לבצע את הפעילות.",
       ],
     },
     {
       heading: "הגבלת אחריות ושיפוי",
       paragraphs: [
         // [VERIFY] liability cap / indemnification scope — the key clause; have a lawyer review.
-        "המאמן לא יישא באחריות לכל נזק, פציעה, הפסד או הוצאה הנובעים מהשתתפות באימונים, מביצוע התוכנית או מהסתמכות על ההנחיות — למעט במקרים שבהם הדין אינו מתיר להגביל אחריות.",
+        "המאמן אינו נוכח באימונים ואינו מפקח עליהם בזמן אמת. המתאמן אחראי לבצע את האימון בתנאים בטוחים, להפסיק בעת הצורך ולמסור מידע רפואי נכון ומעודכן.",
+        "ככל שהדין מתיר, המאמן לא יישא באחריות לנזק שנגרם מהסיכונים הטבועים בפעילות, ממידע שגוי שמסר המתאמן או מביצוע שלא לפי ההנחיות. אין באמור כדי לפטור את המאמן מאחריות שהדין אינו מתיר לפטור ממנה, לרבות אחריות לנזק גוף.",
         "המתאמן מסכים לשפות את המאמן בגין כל תביעה או דרישה של צד שלישי הנובעת משימוש בשירות בניגוד לתקנון זה או להנחיות שניתנו.",
         "אין באמור כדי לגרוע מזכויות שאינן ניתנות לוויתור על-פי דין.",
       ],
@@ -311,7 +312,7 @@ export const coachingTerms: LegalDoc = {
       heading: "דין חל וסמכות שיפוט",
       paragraphs: [
         // [VERIFY] preferred venue (which district courts).
-        "על תקנון זה ועל ההתקשרות יחולו דיני מדינת ישראל, וסמכות השיפוט הבלעדית תהיה נתונה לבתי המשפט המוסמכים בישראל.",
+        "על תקנון זה ועל ההתקשרות יחולו דיני מדינת ישראל. אין באמור כדי לגרוע מזכויות, לרבות הזכות לפנות לבית משפט, שדין מקום מגוריו של המתאמן מקנה לו ואינו מתיר לוותר עליהן.",
       ],
     },
   ],
@@ -348,13 +349,14 @@ export const coachingTermsEn: LegalDoc = {
       heading: "Awareness of risk",
       paragraphs: [
         "Endurance activity (triathlon, running, swimming, road cycling and mountain biking) carries an inherent risk of injury and, in rare cases, serious harm.",
-        "The athlete understands these risks, chooses to train of their own free will and at their own responsibility alone, and declares that they are medically fit for the activity.",
+        "The athlete understands these risks, chooses to train of their own free will and declares that they are medically fit for the activity.",
       ],
     },
     {
       heading: "Limitation of liability and indemnity",
       paragraphs: [
-        "The coach will not be liable for any damage, injury, loss or expense arising from taking part in training, following the plan or relying on the guidance, except where the law does not allow liability to be limited.",
+        "The coach is not present at training sessions and does not supervise them in real time. The athlete is responsible for training in safe conditions, stopping when needed and giving correct, up-to-date health information.",
+        "To the extent the law allows, the coach is not liable for harm caused by the inherent risks of the activity, by incorrect information the athlete gave, or by not following the guidance. Nothing here excludes liability that the law does not allow to be excluded, including, where that is the law, liability for bodily injury.",
         "The athlete agrees to indemnify the coach for any third-party claim or demand arising from use of the service contrary to these terms or to the guidance given.",
         "Nothing here takes away from rights that cannot be waived by law.",
       ],
@@ -381,10 +383,67 @@ export const coachingTermsEn: LegalDoc = {
     {
       heading: "Governing law and jurisdiction",
       paragraphs: [
-        "These terms and the engagement are governed by the laws of the State of Israel, and the competent courts in Israel have exclusive jurisdiction.",
+        "These terms and the engagement are governed by the laws of the State of Israel. This does not take away rights, including access to a court, that the law where the athlete lives grants and does not allow to be waived.",
       ],
     },
   ],
   contactHeading: "Contact",
   contactLines: [`Email: ${LEGAL_CONTACT.email}`, `WhatsApp: ${LEGAL_CONTACT.whatsappDisplay}`],
+};
+
+// Washington My Health My Data Act, RCW 19.373.020. English only, and nothing
+// beyond what the Act requires may be added here.
+export const consumerHealthData: LegalDoc = {
+  title: "Washington Consumer Health Data Privacy Policy",
+  effectiveLabel: "Effective date: November 30, 2026",
+  intro:
+    "This policy covers consumer health data under Washington's My Health My Data Act (RCW 19.373). It applies to Washington residents and to people whose consumer health data is collected in Washington.",
+  sections: [
+    {
+      heading: "What is collected and why",
+      items: [
+        "Vital signs and body measurements, such as heart rate, height and weight; training and performance data that can show physical condition; sleep. Used to build, monitor and adjust your training plan.",
+        "Injuries, physical limitations, health conditions, surgeries, medications and answers to the PAR-Q+ health screening. Used to check that training is suitable and to adapt it.",
+        "Health details you choose to mention in the application form, calls or messages. Used to answer you and check if coaching is a fit.",
+        "Conclusions about fitness, fatigue or recovery drawn from the data above. Used to adjust your plan.",
+      ],
+    },
+    {
+      heading: "Where it comes from",
+      items: [
+        "You: forms, calls, messages and workout comments.",
+        "Training platforms and devices you connect, such as TrainingPeaks and the watches and sensors linked to it.",
+      ],
+    },
+    {
+      heading: "What is shared and with whom",
+      paragraphs: ["The categories of data above may be handled by the following providers, only as needed for coaching. Consumer health data is not sold. There are no affiliates."],
+      items: [
+        "Training platforms: TrainingPeaks.",
+        "Messaging and video-call providers, such as WhatsApp.",
+        "Email, document and storage providers, such as Google.",
+        "AI software providers used to help analyze training data and draft messages.",
+        "Authorities, where the law requires it.",
+      ],
+    },
+    {
+      heading: "Your rights",
+      items: [
+        "Confirm whether your consumer health data is collected or shared, and access it.",
+        "Receive a list of the third parties it was shared with and a way to contact them online.",
+        "Withdraw consent to its collection and sharing.",
+        "Have it deleted.",
+      ],
+    },
+    {
+      heading: "How to use them",
+      paragraphs: [
+        "Write to coach@shahardahan.com with the subject \"Health data request\". You will get an answer within 45 days of your request; this may be extended once by 45 days with an explanation. It is free up to twice a year. You may be asked for information to confirm your identity.",
+        "If a request is refused, you can appeal by writing to the same address with the subject \"Health data appeal\". You will get a written answer within 45 days.",
+      ],
+      links: [{ label: "If an appeal is denied, you can complain to the Washington State Attorney General", url: "https://www.atg.wa.gov/file-complaint" }],
+    },
+  ],
+  contactHeading: "Contact",
+  contactLines: [`Shahar Dahan: ${LEGAL_CONTACT.email}`],
 };

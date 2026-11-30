@@ -38,7 +38,6 @@ export const FIELDS: Field[] = [
     ],
   },
   { id: "why", type: "textarea", required: true, label: t("למה זה חשוב לך, ולמה עכשיו?", "Why does this matter to you, and why now?") },
-  { id: "coach", type: "textarea", label: t("עבדת עם מאמן? מה עבד ומה לא?", "Worked with a coach before? What worked, what didn't?") },
   {
     id: "invest", type: "single", required: true,
     label: t("ליווי אישי הוא השקעה חודשית קבועה. איפה אתה?", "1:1 coaching is an ongoing monthly investment. Where are you?"),

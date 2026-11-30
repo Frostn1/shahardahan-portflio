@@ -18,11 +18,9 @@ const o = (id: string, he: string, en: string): Option => ({ id, label: t(he, en
 export const FIELDS: Field[] = [
   { id: "name", type: "text", required: true, autoComplete: "name", label: t("שם מלא", "Full name") },
   { id: "email", type: "email", required: true, autoComplete: "email", label: t("אימייל", "Email") },
-  { id: "phone", type: "tel", required: true, autoComplete: "tel", label: t("וואטסאפ", "WhatsApp / phone") },
+  { id: "phone", type: "tel", required: true, autoComplete: "tel", label: t("נייד", "Mobile") },
   { id: "age", type: "number", required: true, label: t("גיל", "Age") },
-  { id: "location", type: "text", required: true, label: t("עיר / מדינה", "City / country") },
-  { id: "social", type: "text", label: t("אינסטגרם או Strava", "Instagram or Strava") },
-  { id: "occupation", type: "text", required: true, label: t("עיסוק", "Occupation") },
+  { id: "location", type: "text", required: true, label: t("מקום מגורים", "Where do you live?") },
   {
     id: "sport", type: "multi", required: true, label: t("מה הענף שלך?", "Your sport"),
     options: [
@@ -62,16 +60,6 @@ export const FIELDS: Field[] = [
     ],
   },
   { id: "why", type: "textarea", required: true, label: t("למה זה חשוב לך, ולמה עכשיו?", "Why does this matter to you, and why now?") },
-  {
-    id: "hours", type: "single", required: true,
-    label: t("כמה שעות בשבוע אתה יכול להתאמן באמת?", "Hours per week you can really train"),
-    options: [
-      o("4", "עד 4", "Up to 4"),
-      o("5-7", "5-7", "5-7"),
-      o("8-10", "8-10", "8-10"),
-      o("11+", "11+", "11+"),
-    ],
-  },
   { id: "coach", type: "textarea", label: t("עבדת עם מאמן? מה עבד ומה לא?", "Worked with a coach before? What worked, what didn't?") },
   {
     id: "invest", type: "single", required: true,
@@ -128,6 +116,7 @@ export const COPY: Record<Locale, Record<string, string>> = {
     intro: "אני עובד עם מספר מצומצם של ספורטאים. 2 דקות למלא, ואחזור אליך אישית.",
     back: "חזרה",
     multi: "אפשר לבחור כמה",
+    notice: "אין חובה חוקית למסור את הפרטים, אבל בלי שדות החובה לא אוכל לטפל בפנייה. המידע נמצא אצלי, שחר דהן, ונשמר ב-Google (Sheets ו-Gmail). הוא משמש ליצירת קשר ולבדיקת התאמה לליווי. אפשר לעיין במידע, לתקן או לבקש למחוק: coach@shahardahan.com. אל תכתוב כאן מידע רפואי.",
     consent: "קראתי את מדיניות הפרטיות ומאשר שיחזרו אליי לגבי הפנייה.",
     privacy: "מדיניות הפרטיות",
     marketing: "אשמח לקבל גם טיפים ועדכונים.",
@@ -147,6 +136,7 @@ export const COPY: Record<Locale, Record<string, string>> = {
     intro: "I work with a small number of athletes. It takes 2 minutes, and I'll get back to you personally.",
     back: "Back",
     multi: "Choose any",
+    notice: "You have no legal duty to share this, but I can't handle your application without the required fields. I, Shahar Dahan, hold the information and store it with Google (Sheets and Gmail). It's used to contact you and check if coaching is a fit. To see, correct or delete it: coach@shahardahan.com. Please don't include medical details here.",
     consent: "I've read the privacy policy and agree to be contacted about my application.",
     privacy: "Privacy policy",
     marketing: "Send me training tips and updates too.",

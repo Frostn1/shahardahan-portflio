@@ -32,7 +32,7 @@ export type LegalSection = {
 };
 export type LegalDoc = {
   title: string;
-  draftNote: string;
+  draftNote?: string;
   effectiveLabel: string;
   intro: string;
   sections: LegalSection[];
@@ -42,8 +42,7 @@ export type LegalDoc = {
 
 export const privacyPolicy: LegalDoc = {
   title: "מדיניות פרטיות",
-  draftNote: DRAFT_NOTE,
-  effectiveLabel: `בתוקף מתאריך: ${EFFECTIVE_DATE}`,
+  effectiveLabel: "בתוקף מתאריך: 30 בנובמבר 2026",
   intro:
     'מדיניות זו מסבירה איזה מידע נאסף כשאתם פונים אליי או מתאמנים איתי, כיצד הוא נשמר ומשמש, ומהן זכויותיכם. "אני" / "המאמן" = שחר דהן, מאמן סיבולת. האתר משמש להצגת השירות וליצירת קשר; אינכם נדרשים להזין באתר עצמו מידע רגיש.',
   sections: [
@@ -53,7 +52,8 @@ export const privacyPolicy: LegalDoc = {
         "שם וטלפון — כשאתם פונים אליי בוואטסאפ או משאירים פרטים ליצירת קשר.",
         "פרטי תיאום פגישה — שם, אימייל וטלפון שאתם מזינים במערכת קביעת הפגישות Cal.com בעת קביעת שיחת היכרות.",
         "נתוני אימון וביצועים — תוכניות אימון, נתוני אימונים, דופק, עומסים ומידע גופני רלוונטי, הנשמרים בפלטפורמת TrainingPeaks לצורך בניית התוכנית והליווי.",
-        "שאלון התאמה באתר — שם, אימייל, טלפון, גיל, מקום מגורים, עיסוק, רקע ספורטיבי, מטרות ותשובות נוספות שתבחרו למסור. התשובות נשמרות ב-Google Sheets ונשלחות אליי באימייל. דיוור נשלח רק למי שאישר זאת בנפרד.",
+        "שאלון התאמה באתר — שם, אימייל, טלפון, גיל, מקום מגורים, רקע ספורטיבי, מטרות ותשובות נוספות שתבחרו למסור. התשובות נשמרות ב-Google Sheets ונשלחות אליי באימייל. אין חובה חוקית למסור אותן, אך בלי שדות החובה לא אוכל לטפל בפנייה.",
+        "דיוור (טיפים ועדכונים) נשלח רק למי שאישר זאת בנפרד. אפשר להסיר את עצמכם בכל עת באמצעות הקישור או הכתובת שבהודעה, או בפנייה ל-coach@shahardahan.com.",
         "תכתובות — הודעות וואטסאפ, אימייל ופרטים שתבחרו לשתף לצורך הליווי.",
         "נתוני שימוש באתר — האתר אוסף מידע סטטיסטי על אופן השימוש (כגון דפים שנצפו, סוג מכשיר ומקור הגעה) באמצעות Google Analytics. ניתן לבטל את המעקב באמצעות הגדרות הדפדפן או תוסף ההסרה של Google Analytics, והאתר אינו מפעיל כלי פרסום.",
         // [VERIFY] confirm whether Cloudflare (host) retains server/access logs (IP) and for how long.
@@ -94,7 +94,7 @@ export const privacyPolicy: LegalDoc = {
           url: "https://www.cloudflare.com/privacypolicy/",
         },
         {
-          label: "Google Analytics (Google) — ניתוח תנועה סטטיסטי באתר, בכפוף להסכמתכם",
+          label: "Google Analytics (Google) — ניתוח תנועה סטטיסטי באתר",
           url: "https://policies.google.com/privacy",
         },
       ],
@@ -108,7 +108,8 @@ export const privacyPolicy: LegalDoc = {
     {
       heading: "עוגיות ואנליטיקה",
       paragraphs: [
-        "האתר משתמש בעוגיות של Google Analytics לצורך מדידת תנועה וניתוח אופן השימוש באתר.",
+        "האתר משתמש בעוגיות של Google Analytics לצורך מדידת תנועה וניתוח אופן השימוש באתר. Google Analytics פועל עם טעינת האתר, ללא בקשת הסכמה נפרדת.",
+        "צדדים שלישיים, כגון Google, עשויים לאסוף מידע על פעילותכם המקוונת לאורך זמן ובאתרים שונים בעת השימוש באתר. האתר אינו מגיב לאותות Do Not Track של הדפדפן.",
         "ניתן לחסום או למחוק עוגיות אלה דרך הגדרות הדפדפן, או באמצעות תוסף ההסרה הרשמי של Google Analytics (Google Analytics Opt-out Browser Add-on).",
         "עוגיות החיוניות לתפעולו התקין של האתר עשויות להיטען ללא תלות בבחירתכם.",
       ],
@@ -142,7 +143,7 @@ export const privacyPolicy: LegalDoc = {
       paragraphs: [
         // [VERIFY] Protection of Privacy Law, 5741-1981 is the correct Israeli statute;
         // confirm exact rights wording with a lawyer (no section numbers fabricated here).
-        'בהתאם לחוק הגנת הפרטיות, התשמ"א–1981, עומדת לכם הזכות לעיין במידע שנאסף עליכם, לבקש לתקנו ולבקש למחוק אותו.',
+        'בהתאם לחוק הגנת הפרטיות, התשמ"א–1981, עומדת לכם הזכות לעיין במידע שנאסף עליכם, לבקש לתקנו ולבקש למחוק אותו. לפנייה: coach@shahardahan.com.',
         // [VERIFY] PPA name/contact channel.
         "אם אינכם מרוצים מאופן הטיפול בפנייתכם, ניתן לפנות לרשות להגנת הפרטיות שבמשרד המשפטים.",
       ],
@@ -150,7 +151,7 @@ export const privacyPolicy: LegalDoc = {
     {
       heading: "עדכונים למדיניות",
       paragraphs: [
-        "מדיניות זו עשויה להתעדכן מעת לעת. הגרסה המעודכנת תפורסם בעמוד זה.",
+        "מדיניות זו עשויה להתעדכן מעת לעת. הגרסה המעודכנת תפורסם בעמוד זה, ותאריך התחילה שבראשו יעודכן.",
       ],
     },
   ],
@@ -159,6 +160,93 @@ export const privacyPolicy: LegalDoc = {
     `אימייל: ${LEGAL_CONTACT.email}`,
     `וואטסאפ: ${LEGAL_CONTACT.whatsappDisplay}`,
   ],
+};
+
+// English version of the privacy policy. Keep in step with the Hebrew above.
+export const privacyPolicyEn: LegalDoc = {
+  title: "Privacy Policy",
+  effectiveLabel: "Effective date: November 30, 2026",
+  intro:
+    'This policy explains what information is collected when you contact me or train with me, how it is kept and used, and what your rights are. "I" / "the coach" means Shahar Dahan, endurance coach. The site presents the service and lets you get in touch; you are not asked to enter sensitive information on the site itself.',
+  sections: [
+    {
+      heading: "What is collected and how",
+      items: [
+        "Name and phone number: when you contact me on WhatsApp or leave your details.",
+        "Booking details: the name, email and phone number you enter in Cal.com when you book an intro call.",
+        "Training and performance data: training plans, workout data, heart rate, training load and relevant physical information, kept in TrainingPeaks to build your plan and coach you.",
+        "Application form on the site: name, email, phone, age, where you live, sports background, goals and any other answers you choose to give. Answers are stored in Google Sheets and sent to me by email. You have no legal duty to provide them, but I can't handle your application without the required fields.",
+        "Marketing emails (tips and updates) are sent only if you separately agreed. You can unsubscribe at any time using the link or address in the message, or by writing to coach@shahardahan.com.",
+        "Correspondence: WhatsApp messages, emails and details you choose to share for coaching.",
+        "Site usage data: statistics on how the site is used (such as pages viewed, device type and where you came from), through Google Analytics. You can stop this with your browser settings or the Google Analytics opt-out add-on. The site runs no advertising tools.",
+        "The hosting provider may keep operational server logs (such as IP address) for security and operations.",
+      ],
+    },
+    {
+      heading: "Third-party providers",
+      paragraphs: ["Some information is processed by outside providers, each under its own privacy policy:"],
+      links: [
+        { label: "WhatsApp (Meta): messaging and contact", url: "https://www.whatsapp.com/legal/privacy-policy" },
+        { label: "Cal.com: scheduling calls", url: "https://cal.com/privacy" },
+        { label: "Google (Sheets, Gmail): storing form answers and sending a notification", url: "https://policies.google.com/privacy" },
+        { label: "TrainingPeaks: storing and managing training plans and data", url: "https://www.trainingpeaks.com/privacy-policy/" },
+        { label: "ImageKit: storing and serving site images", url: "https://imagekit.io/privacy-policy/" },
+        { label: "Cloudflare: hosting and serving the site", url: "https://www.cloudflare.com/privacypolicy/" },
+        { label: "Google Analytics (Google): site traffic statistics", url: "https://policies.google.com/privacy" },
+      ],
+    },
+    {
+      heading: "Training and health-related information",
+      paragraphs: [
+        "TrainingPeaks holds training data and health-related information (such as heart rate, weight and physical limitations). It is used only to provide the coaching service and for nothing else.",
+      ],
+    },
+    {
+      heading: "Cookies and analytics",
+      paragraphs: [
+        "The site uses Google Analytics cookies to measure traffic and understand how the site is used. Google Analytics runs when the site loads, without asking for separate consent.",
+        "Third parties such as Google may collect information about your online activity over time and across different sites when you use this site. The site does not respond to browser Do Not Track signals.",
+        "You can block or delete these cookies in your browser settings, or with Google's official Google Analytics Opt-out Browser Add-on.",
+        "Cookies needed for the site to work may load regardless of your choice.",
+      ],
+    },
+    {
+      heading: "How the information is used",
+      items: [
+        "To get in touch and answer inquiries.",
+        "To schedule calls and meetings.",
+        "To build, monitor and adjust a personal training plan.",
+        "I do not sell or rent the information to third parties.",
+      ],
+    },
+    {
+      heading: "Payments",
+      paragraphs: [
+        "No payments are taken on this site, and it does not collect or store credit card details. Any payment arrangements are made separately, outside the site.",
+      ],
+    },
+    {
+      heading: "How long information is kept",
+      paragraphs: [
+        "Information is kept as long as needed to provide the service and stay in contact with you, and is then deleted or kept only as required by law.",
+      ],
+    },
+    {
+      heading: "Your rights",
+      paragraphs: [
+        "Under Israel's Protection of Privacy Law, 5741-1981, you may ask to see the information collected about you, to correct it and to delete it. Write to coach@shahardahan.com.",
+        "If you are not satisfied with how your request was handled, you may contact the Privacy Protection Authority at Israel's Ministry of Justice.",
+      ],
+    },
+    {
+      heading: "Changes to this policy",
+      paragraphs: [
+        "This policy may be updated from time to time. The updated version will be posted on this page, with a new effective date at the top.",
+      ],
+    },
+  ],
+  contactHeading: "Privacy contact",
+  contactLines: [`Email: ${LEGAL_CONTACT.email}`, `WhatsApp: ${LEGAL_CONTACT.whatsappDisplay}`],
 };
 
 export const coachingTerms: LegalDoc = {

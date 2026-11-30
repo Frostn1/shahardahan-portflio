@@ -2,23 +2,25 @@ import type { LegalDoc } from "../../lib/legal-content";
 import { T } from "../race-day/theme";
 
 // Renders a legal document (privacy / terms) as readable RTL Hebrew.
-// Forces dir="rtl" + lang="he" + Heebo so the Hebrew content reads correctly
-// even on the /en route (the content is Hebrew-only by design).
-export function LegalDocument({ doc }: { doc: LegalDoc }) {
+// Defaults to RTL Hebrew + Heebo, even on the /en route (terms are Hebrew only);
+// pass lang="en" for a document that has an English version.
+export function LegalDocument({ doc, lang = "he" }: { doc: LegalDoc; lang?: "he" | "en" }) {
   return (
     <main
-      dir="rtl"
-      lang="he"
-      style={{ fontFamily: "var(--font-heebo), system-ui, sans-serif" }}
+      dir={lang === "he" ? "rtl" : "ltr"}
+      lang={lang}
+      style={{ fontFamily: `var(${lang === "he" ? "--font-heebo" : "--font-space-grotesk"}), system-ui, sans-serif` }}
       className="mx-auto w-full max-w-3xl px-5 py-14 leading-relaxed"
     >
       {/* Draft-for-legal-review banner */}
-      <p
-        className="mb-8 rounded-md px-4 py-3 text-sm"
-        style={{ background: T.accentDim, color: T.ink, border: `1px solid ${T.line}` }}
-      >
-        {doc.draftNote}
-      </p>
+      {doc.draftNote && (
+        <p
+          className="mb-8 rounded-md px-4 py-3 text-sm"
+          style={{ background: T.accentDim, color: T.ink, border: `1px solid ${T.line}` }}
+        >
+          {doc.draftNote}
+        </p>
+      )}
 
       <h1 className="text-3xl font-bold mb-2">{doc.title}</h1>
       <p className="text-sm mb-8" style={{ color: T.dim }}>

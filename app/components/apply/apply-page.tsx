@@ -124,6 +124,7 @@ export function ApplyPage({ lang, dict }: { lang: Locale; dict: any }) {
               </div>
 
               <div id="f-consent" style={{ marginTop: 36 }}>
+                <p style={{ color: T.dim2, fontSize: 14, lineHeight: 1.6, margin: "0 0 14px" }}>{c.notice}</p>
                 <label className="rd-choice" data-bad={bad.includes("consent")}>
                   <input type="checkbox" checked={consent} onChange={(e) => { setConsent(e.target.checked); setBad((b) => b.filter((x) => x !== "consent")); }} />
                   <span>{c.consent} <span style={{ color: T.accent }}>*</span></span>

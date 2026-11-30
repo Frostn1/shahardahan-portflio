@@ -19,7 +19,7 @@ export const FIELDS: Field[] = [
   { id: "name", type: "text", required: true, autoComplete: "name", label: t("שם מלא", "Full name") },
   { id: "email", type: "email", required: true, autoComplete: "email", label: t("אימייל", "Email") },
   { id: "phone", type: "tel", required: true, autoComplete: "tel", label: t("נייד", "Mobile") },
-  { id: "age", type: "number", required: true, label: t("גיל", "Age") },
+  { id: "age", type: "number", required: true, label: t("גיל (16+)", "Age (16+)") },
   { id: "location", type: "text", required: true, label: t("מקום מגורים", "Where do you live?") },
   {
     id: "sport", type: "multi", required: true, label: t("מה הענף שלך?", "Your sport"),
@@ -91,7 +91,7 @@ export function invalidFields(a: Answers): string[] {
     if (f.type === "single") return !f.options!.some((op) => op.id === s);
     if (f.type === "email") return !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
     if (f.type === "tel") return s.replace(/\D/g, "").length < 7;
-    if (f.type === "number") return !/^\d{1,3}$/.test(s) || +s < 10 || +s > 100;
+    if (f.type === "number") return !/^\d{1,3}$/.test(s) || +s < 16 || +s > 100;
     return false;
   }).map((f) => f.id);
 }

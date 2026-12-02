@@ -12,8 +12,9 @@ import {
 
 const baseUrl = "https://shahardahan.com";
 
-// Only the three service slugs exist; anything else under /[lang]/ is a 404.
-export const dynamicParams = false;
+// Only the three service slugs exist; unknown slugs hit notFound() below.
+// (dynamicParams = false breaks these pages on Cloudflare/OpenNext, which
+// renders prerendered pages on demand when its cache misses.)
 
 export function generateStaticParams() {
   return i18n.locales.flatMap((lang) =>

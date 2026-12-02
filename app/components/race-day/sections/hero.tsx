@@ -4,6 +4,11 @@ import * as React from "react";
 import { T, Dict } from "../theme";
 import { useSite } from "../context";
 import { Arrow, PrimaryBtn, GhostBtn } from "../atoms";
+import Link from "next/link";
+
+// Eyebrow order is "Triathlon · Road cycling · MTB" in both languages; each word
+// links to its service page.
+const EYEBROW_SLUGS = ["triathlon-coaching", "road-cycling-coaching", "mtb-coaching"];
 
 function HeroPhoto() {
   return (
@@ -55,7 +60,7 @@ export function Hero({ dict }: { dict: Dict }) {
                 marginBottom: 18,
               }}
             >
-              {hero.eyebrow}
+              <HeroEyebrowLinks text={hero.eyebrow} />
             </div>
           )}
           <h1
@@ -197,5 +202,27 @@ export function Hero({ dict }: { dict: Dict }) {
         </div>
       </div>
     </section>
+  );
+}
+
+function HeroEyebrowLinks({ text }: { text: string }) {
+  const { lang } = useSite();
+  const parts = text.split("·").map((p) => p.trim());
+  if (parts.length !== EYEBROW_SLUGS.length) return <>{text}</>;
+  return (
+    <>
+      {parts.map((p, i) => (
+        <React.Fragment key={i}>
+          {i > 0 && " · "}
+          <Link
+            href={`/${lang}/${EYEBROW_SLUGS[i]}`}
+            className="rd-link"
+            style={{ color: "inherit", textDecoration: "none" }}
+          >
+            {p}
+          </Link>
+        </React.Fragment>
+      ))}
+    </>
   );
 }

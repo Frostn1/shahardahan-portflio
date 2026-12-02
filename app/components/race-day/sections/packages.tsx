@@ -3,9 +3,11 @@
 import { T, Dict } from "../theme";
 import { useSite } from "../context";
 import { Arrow, Eyebrow } from "../atoms";
+import Link from "next/link";
+import { SERVICE_PAGES, SERVICE_SLUGS } from "../../../lib/service-pages";
 
 export function Packages({ dict }: { dict: Dict }) {
-  const { openBooking } = useSite();
+  const { openBooking, lang } = useSite();
   const offer = dict.offer;
   const main = offer.main;
   return (
@@ -132,6 +134,29 @@ export function Packages({ dict }: { dict: Dict }) {
           >
             {main.who}
           </p>
+
+          {/* One page per sport */}
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 20px" }}>
+            {SERVICE_SLUGS.map((slug) => (
+              <Link
+                key={slug}
+                href={`/${lang}/${slug}`}
+                className="rd-link"
+                style={{
+                  color: "inherit",
+                  fontFamily: T.mono,
+                  fontSize: 13,
+                  fontWeight: 600,
+                  letterSpacing: "0.12em",
+                  textTransform: "uppercase",
+                  textDecoration: "underline",
+                  textUnderlineOffset: 4,
+                }}
+              >
+                {SERVICE_PAGES[slug][lang].eyebrow} <Arrow size={11} />
+              </Link>
+            ))}
+          </div>
 
           <div style={{ height: 1, background: "rgba(0,0,0,0.2)" }} />
 

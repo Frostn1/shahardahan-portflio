@@ -12,6 +12,7 @@ export function Footer({ dict }: { dict: Dict }) {
 
   const legalLinks = [
     { href: `/${lang}/privacy-policy`, label: f.privacy },
+    { href: `/${lang}/consumer-health-data`, label: f.healthData },
     { href: `/${lang}/terms`, label: f.terms },
     { href: `/${lang}/accessibility`, label: f.accessibility },
   ];

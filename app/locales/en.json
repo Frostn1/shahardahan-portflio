@@ -279,8 +279,8 @@
         "email": "coach@shahardahan.com",
         "phone": "+1 206 910 7427",
         "whatsapp": "+972 52-521-6872",
-        "instagram": "@coachdahan_",
-        "instagram_url": "https://instagram.com/coachdahan_",
+        "instagram": "@coach_dahan",
+        "instagram_url": "https://instagram.com/coach_dahan",
         "location": "Coaching Worldwide"
       },
       "socials": {
@@ -296,15 +296,9 @@
       "eyebrow": "",
       "h_1": "SEND THE BASICS.",
       "h_accent": "I'll take it from there.",
-      "intro": "A few details and what you're aiming for. The next screen lets you pick a time on my calendar with everything pre-filled.",
-      "fields": {
-        "name": "Your name",
-        "email": "Email",
-        "phone": "Phone / WhatsApp",
-        "goal": "Your goal or race"
-      },
-      "cta": "Let's Go",
-      "note": "Goes to my booking calendar — no payment, no commitment."
+      "intro": "A 2-minute questionnaire. If we're a fit, you pick a time for an intro call.",
+      "cta": "Start",
+      "note": "No payment, no commitment."
     },
     "modal": {
       "eyebrow": "Book Intro Call",
@@ -333,6 +327,7 @@
     "footer": {
       "accessibility": "Accessibility Statement",
       "privacy": "Privacy Policy",
+      "healthData": "Washington Consumer Health Data Privacy Policy",
       "terms": "Terms & Disclaimer",
       "left": "SHAHAR DAHAN · ENDURANCE COACHING · © 2026",
       "middle": "COACHING WORLDWIDE",

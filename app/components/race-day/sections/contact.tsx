@@ -56,7 +56,7 @@ export function Contact({ dict }: { dict: Dict }) {
           </h2>
           <div style={{ display: "flex", gap: 16, marginTop: 40, flexWrap: "wrap" }}>
             <Link
-              href={`/${lang}/book`}
+              href={`/${lang}/apply?src=site`}
               className="rd-btn"
               style={{
                 background: "#0a0a0a",

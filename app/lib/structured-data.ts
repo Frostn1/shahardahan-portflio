@@ -56,7 +56,7 @@ export function siteIdentityLd() {
         provider: { "@id": `${baseUrl}/#shahar` },
         founder: { "@id": `${baseUrl}/#shahar` },
         email: "coach@shahardahan.com",
-        telephone: "+972525216872",
+        telephone: "+12069107427",
         sameAs: profiles,
       },
     ],

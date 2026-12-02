@@ -1,8 +1,8 @@
 {
   "meta": {
     "title": "Shahar Dahan",
-    "ogTitle": "Shahar Dahan | Certified Endurance Coach | Triathlon & Cycling | 7× Ironman, Cape Epic & Epic Israel finisher | From first finish line to the podium",
-    "description": "7× Ironman · ABSA Cape Epic · Epic Israel"
+    "ogTitle": "Shahar Dahan | Certified Endurance Coach | Triathlon & Cycling | 7× Ironman, ABSA Cape Epic & 4Islands Epic finisher | From first finish line to the podium",
+    "description": "7× Ironman · ABSA Cape Epic · 4Islands Epic"
   },
   "consent": {
     "message": "We use cookies to measure site traffic and improve your experience. You can decline analytics below.",
@@ -34,7 +34,7 @@
         "Endurance coaching for athletes who want to go further.",
         "",
         "1:1 triathlon, road cycling and mountain biking coaching with Shahar Dahan",
-        "seven-time Ironman finisher, Cape Epic and Epic Israel finisher.",
+        "seven-time Ironman finisher, ABSA Cape Epic and 4Islands Epic finisher.",
         "",
         "Real racing experience, translated into smart, personalized coaching."
       ],
@@ -46,7 +46,7 @@
     "stats": [
       { "value": "7×", "label": "Ironman" },
       { "value": "", "label": "ABSA Cape Epic" },
-      { "value": "4×", "label": "Epic Israel" }
+      { "value": "", "label": "4Islands Epic" }
     ],
     "about": {
       "eyebrow": "",

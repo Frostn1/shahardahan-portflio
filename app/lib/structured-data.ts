@@ -33,7 +33,7 @@ export function siteIdentityLd() {
         url: baseUrl,
         image: `${baseUrl}/shahar-copenhagen-bike.jpg`,
         description:
-          "Certified endurance coach for triathlon, road cycling and mountain biking — seven-time Ironman, ABSA Cape Epic and Epic Israel finisher.",
+          "Certified endurance coach for triathlon, road cycling and mountain biking — seven-time Ironman, ABSA Cape Epic and 4Islands Epic finisher.",
         sameAs: profiles,
         knowsAbout: [
           "Triathlon",

@@ -35,14 +35,41 @@ const heebo = Heebo({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  // Absolute base for generated metadata URLs (og:image, icon, twitter image).
-  // Without this, Next emits http://localhost:3000/... which social scrapers
-  // can't fetch. Title, description and OpenGraph tags are set per-locale in the
-  // manual <head> below — keeping them out of here avoids duplicate <title>/
-  // og:title tags (Next would otherwise emit its own copy).
-  metadataBase: new URL("https://shahardahan.com"),
-};
+const baseUrl = "https://shahardahan.com";
+
+// Per-locale defaults for every page. Pages (e.g. the service pages) override
+// title, description, OpenGraph and canonical with their own generateMetadata.
+export async function generateMetadata(props: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang } = await props.params;
+  const dictionary = await getDictionary(lang as Locale);
+  const canonical = `${baseUrl}/${lang}`;
+  return {
+    // Absolute base for generated metadata URLs (og:image, icon, twitter image).
+    metadataBase: new URL(baseUrl),
+    title: `${dictionary.meta.title} | ${dictionary.navbar.subtitle}`,
+    description: dictionary.meta.description,
+    openGraph: {
+      title: dictionary.meta.ogTitle ?? dictionary.meta.title,
+      description: dictionary.meta.description,
+      type: "website",
+      url: canonical,
+      siteName: "Shahar Dahan",
+      locale: lang === "he" ? "he_IL" : "en_US",
+    },
+    // Self-referencing canonical + hreflang so Google indexes /en and /he as
+    // one bilingual page instead of flagging them duplicates.
+    alternates: {
+      canonical,
+      languages: {
+        en: `${baseUrl}/en`,
+        he: `${baseUrl}/he`,
+        "x-default": `${baseUrl}/en`,
+      },
+    },
+  };
+}
 
 export async function generateStaticParams() {
   return i18n.locales.map((locale) => ({ lang: locale }));
@@ -55,9 +82,6 @@ export default async function RootLayout(
   }>,
 ) {
   const params = await props.params;
-  const dictionary = await getDictionary(params.lang as Locale);
-  const baseUrl = "https://shahardahan.com";
-  const canonical = `${baseUrl}/${params.lang}`;
   return (
     <html
       lang={params.lang}
@@ -85,26 +109,6 @@ export default async function RootLayout(
             `,
           }}
         />
-        <title>{`${dictionary.meta.title} | ${dictionary.navbar.subtitle}`}</title>
-        <meta name="description" content={dictionary.meta.description} />
-        <meta
-          property="og:title"
-          content={dictionary.meta.ogTitle ?? dictionary.meta.title}
-        />
-        <meta property="og:description" content={dictionary.meta.description} />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content={canonical} />
-        <meta property="og:site_name" content="Shahar Dahan" />
-        <meta
-          property="og:locale"
-          content={params.lang === "he" ? "he_IL" : "en_US"}
-        />
-        {/* Self-referencing canonical + hreflang so Google indexes /en and
-            /he as one bilingual page instead of flagging them duplicates. */}
-        <link rel="canonical" href={canonical} />
-        <link rel="alternate" hrefLang="en" href={`${baseUrl}/en`} />
-        <link rel="alternate" hrefLang="he" href={`${baseUrl}/he`} />
-        <link rel="alternate" hrefLang="x-default" href={`${baseUrl}/en`} />
         {/* Structured data: Person + ProfessionalService for rich results. */}
         <script
           type="application/ld+json"

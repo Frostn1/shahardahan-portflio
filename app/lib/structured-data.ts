@@ -63,6 +63,22 @@ export function siteIdentityLd() {
   };
 }
 
+// One coaching service (service pages): tied to the site-wide Person and
+// ProfessionalService nodes by @id.
+export function serviceLd(s: { name: string; description: string; url: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${s.url}#service`,
+    name: s.name,
+    description: s.description,
+    url: s.url,
+    serviceType: s.name,
+    areaServed: "Worldwide",
+    provider: { "@id": `${baseUrl}/#service` },
+  };
+}
+
 export function faqPageLd(questions: { question: string; answer: string }[]) {
   return {
     "@context": "https://schema.org",

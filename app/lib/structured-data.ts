@@ -10,7 +10,16 @@
 // gov/health sites, but the markup is still valid and aids understanding.
 
 const baseUrl = "https://shahardahan.com";
-const instagram = "https://instagram.com/coachdahan_";
+// Every public profile, so search engines and AI assistants can tie them to
+// one entity (the coach + the business).
+const profiles = [
+  "https://instagram.com/coachdahan_",
+  "https://instagram.com/coach_dahan",
+  "https://www.facebook.com/CoachDahan",
+  "https://www.linkedin.com/in/coachdahan",
+  "https://www.youtube.com/@coachdahan",
+  "https://www.tiktok.com/@coachdahan",
+];
 
 export function siteIdentityLd() {
   return {
@@ -25,7 +34,7 @@ export function siteIdentityLd() {
         image: `${baseUrl}/shahar-copenhagen-bike.jpg`,
         description:
           "Certified endurance coach for triathlon, road cycling and mountain biking — seven-time Ironman, ABSA Cape Epic and Epic Israel finisher.",
-        sameAs: [instagram],
+        sameAs: profiles,
         knowsAbout: [
           "Triathlon",
           "Road cycling",
@@ -48,7 +57,7 @@ export function siteIdentityLd() {
         founder: { "@id": `${baseUrl}/#shahar` },
         email: "coach@shahardahan.com",
         telephone: "+972525216872",
-        sameAs: [instagram],
+        sameAs: profiles,
       },
     ],
   };

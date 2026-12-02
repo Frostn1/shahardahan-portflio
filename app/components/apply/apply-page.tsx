@@ -167,7 +167,7 @@ export function ApplyPage({ lang, dict }: { lang: Locale; dict: any }) {
 const h1: React.CSSProperties = { fontFamily: T.display, fontSize: "clamp(34px, 8vw, 56px)", lineHeight: 1.02, margin: 0, fontWeight: 400 };
 const lead: React.CSSProperties = { color: T.dim2, fontSize: 18, lineHeight: 1.5, margin: "18px 0 28px" };
 
-function FieldRow({ f, lang, value, bad, onChange }: {
+export function FieldRow({ f, lang, value, bad, onChange }: {
   f: Field;
   lang: Locale;
   value: string | string[] | undefined;

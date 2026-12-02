@@ -141,7 +141,7 @@ export const COPY: Record<Locale, Record<string, string>> = {
     submit: "Apply",
     sending: "Sending...",
     invalid: "Something is missing or invalid in the marked field.",
-    failed: "Sending failed and your answers were not saved. Try again or message me on WhatsApp.",
+    failed: "Sending failed and your answers were not saved. Try again or text me:",
     fitH: "Got it, thank you.",
     fitP: "Pick a time for a 30-minute intro call.",
     fitCta: "Pick a time",

@@ -8,6 +8,7 @@ import { Answers, COPY, Field, FIELDS, invalidFields, isMinor, MAX_TEXT } from "
 import { T } from "../race-day/theme";
 
 const WHATSAPP = "https://wa.me/972525216872";
+const SMS = "sms:+12069107427";
 const btn: React.CSSProperties = {
   background: T.accent,
   color: "#fff",
@@ -150,7 +151,7 @@ export function ApplyPage({ lang, dict }: { lang: Locale; dict: any }) {
               <div role="alert" style={{ color: T.accent, marginTop: 20, minHeight: 24 }}>
                 {bad.length > 0 && c.invalid}
                 {status === "failed" && bad.length === 0 && (
-                  <>{c.failed} <a href={WHATSAPP} style={{ textDecoration: "underline" }}>WhatsApp</a></>
+                  <>{c.failed} <a href={lang === "he" ? WHATSAPP : SMS} style={{ textDecoration: "underline" }}>{lang === "he" ? "WhatsApp" : "+1 206-910-7427"}</a></>
                 )}
               </div>
               <button type="submit" className="rd-btn" style={{ ...btn, marginTop: 12, width: "100%" }} disabled={status === "sending"}>

@@ -77,7 +77,12 @@ export function Contact({ dict }: { dict: Dict }) {
               {c.ctaPrimary} <Arrow size={14} color="#fff" />
             </Link>
             <a
-              href={`https://wa.me/${c.values.whatsapp.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(c.whatsappText)}`}
+              href={
+                // US (English): text message to the US number. Israel (Hebrew): WhatsApp.
+                lang === "en"
+                  ? `sms:${c.values.phone.replace(/[^0-9+]/g, "")}`
+                  : `https://wa.me/${c.values.whatsapp.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(c.whatsappText)}`
+              }
               target="_blank"
               rel="noreferrer"
               className="rd-btn"

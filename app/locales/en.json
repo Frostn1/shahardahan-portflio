@@ -85,7 +85,7 @@
         {
           "n": "04",
           "t": "Race Week",
-          "d": "Focused guidance and precise final preparation toward race day — pacing, nutrition, tapering, and A/B scenario planning.\n\nWe’ll also refine mental cues, effort management, and race-day decision-making.\n\nI’m available on WhatsApp on race morning for any question, hesitation, or last-minute adjustment."
+          "d": "Focused guidance and precise final preparation toward race day — pacing, nutrition, tapering, and A/B scenario planning.\n\nWe’ll also refine mental cues, effort management, and race-day decision-making.\n\nI’m available by text on race morning for any question, hesitation, or last-minute adjustment."
         }
       ]
     },
@@ -107,8 +107,8 @@
           "desc": "A customized TrainingPeaks program that updates continuously based on your progress, your body, and your life."
         },
         {
-          "icon": "whatsapp",
-          "title": "Daily WhatsApp Support",
+          "icon": "chat",
+          "title": "Daily Text Support",
           "desc": "I'm with you every step of the way. Any question that comes up — execution, fatigue, injury, travel — I'm here to answer."
         },
         {
@@ -132,7 +132,7 @@
         "includes": [
           "Fully personalized TrainingPeaks program",
           "Endurance, strength, mobility & ROM combined",
-          "Daily WhatsApp support",
+          "Daily text support",
           "Ongoing progress analysis",
           "Motivation & goal-sharpening calls",
           "Adjustments for life (work, family, injury, travel)",
@@ -151,7 +151,7 @@
           "name": "Race Prep Intensive",
           "price": "+300 ₪",
           "period": "in the month before a race",
-          "desc": "Weekly call instead of monthly, pre-race video call, and heightened WhatsApp support during race week."
+          "desc": "Weekly call instead of monthly, pre-race video call, and heightened text support during race week."
         }
       ]
     },
@@ -221,7 +221,7 @@
       "eyebrow": "",
       "h_1": "QUESTIONS,",
       "h_accent": "answered.",
-      "sub": "Didn't find your answer?\nMessage me on WhatsApp — I read every one.",
+      "sub": "Didn't find your answer?\nText me, I read every one.",
       "title": "Frequently Asked Questions",
       "questions": [
         {
@@ -238,7 +238,7 @@
         },
         {
           "question": "How do we communicate?",
-          "answer": "Mostly through WhatsApp and TrainingPeaks.\nI'm available for questions, updates, adjustments, and feedback throughout the process."
+          "answer": "Mostly by text and TrainingPeaks.\nI'm available for questions, updates, adjustments, and feedback throughout the process."
         },
         {
           "question": "I don't have a lot of time to train. Can this still work?",
@@ -268,7 +268,7 @@
       "h_accent": "your personalized plan!",
       "callToAction": "Ready to start?",
       "ctaPrimary": "Book Free 30-min Call",
-      "ctaWhatsapp": "WhatsApp Me",
+      "ctaWhatsapp": "Text Me",
       "labels": {
         "email": "Email",
         "phone": "Phone",
@@ -307,7 +307,7 @@
       "fields": {
         "name": "Your name",
         "email": "Email",
-        "phone": "Phone / WhatsApp",
+        "phone": "Phone",
         "track": "Track you're interested in",
         "trackPlaceholder": "Pick one — we'll refine on the call",
         "race": "Target race or goal",
@@ -317,12 +317,12 @@
       "freeNote": "Free · No commitment · 24h reply",
       "submit": "Send Request",
       "successH": "GOT IT. SEE YOU SOON.",
-      "successBody": "I'll reach out within 24 hours via WhatsApp or email to set up our intro call. Talk soon.",
+      "successBody": "I'll reach out within 24 hours via text or email to set up our intro call. Talk soon.",
       "close": "Close"
     },
     "accessibility": {
       "title": "Accessibility Statement",
-      "content": "Shahar Dahan – Endurance Coach is committed to making this website accessible to all users, including people with disabilities. The site is built to follow the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA, in the spirit of Israeli Standard IS 5568 and the Equal Rights for Persons with Disabilities Law, 5758-1998 and its regulations. We work to continuously improve accessibility. Found a problem or an accessibility barrier? We'd like to know so we can fix it — contact us at coach@shahardahan.com or WhatsApp +972 52-521-6872 and we'll address it promptly."
+      "content": "Shahar Dahan – Endurance Coach is committed to making this website accessible to all users, including people with disabilities. The site is built to follow the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA, in the spirit of Israeli Standard IS 5568 and the Equal Rights for Persons with Disabilities Law, 5758-1998 and its regulations. We work to continuously improve accessibility. Found a problem or an accessibility barrier? We'd like to know so we can fix it — contact us at coach@shahardahan.com or text +1 206-910-7427 and we'll address it promptly."
     },
     "footer": {
       "accessibility": "Accessibility Statement",

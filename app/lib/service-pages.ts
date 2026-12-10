@@ -69,7 +69,7 @@ export const SERVICE_PAGES: Record<ServiceSlug, Record<Locale, ServiceCopy>> = {
       intro:
         "A personal online plan for triathletes with Shahar Dahan, an endurance coach and 7-time Ironman finisher. You get a swim, bike and run program in TrainingPeaks, built around your job, family and race calendar, with daily text support and race-week planning. It works from anywhere in the world, whether you're starting from zero or chasing a full Ironman.",
       who: [
-        "First-timers who want to finish their first sprint, Olympic or half Ironman healthy and confident.",
+        "First-timers who want to finish their first sprint, Olympic or Ironman 70.3 healthy and confident.",
         "Athletes building toward a full Ironman.",
         "Busy adults who need one plan that fits three sports, strength and real life.",
       ],
@@ -81,12 +81,12 @@ export const SERVICE_PAGES: Record<ServiceSlug, Record<Locale, ServiceCopy>> = {
         "Race strategy and race-week guidance: pacing, nutrition, taper and A/B scenarios.",
       ],
       why:
-        "7 Ironman finishes, including Copenhagen, Frankfurt, Austria, and Israman full and half. I know the fatigue at km 140 and the moment a race plan falls apart between aid stations. Your plan is shaped by what I learned out on course, not just what's in textbooks.",
+        "7 Ironman finishes, including Copenhagen, Frankfurt, Austria, and Israman full and 70.3. I know the fatigue at km 140 and the moment a race plan falls apart between aid stations. Your plan is shaped by what I learned out on course, not just what's in textbooks.",
       athletes: [
-        "Itamar Golan, from zero experience to a Half Ironman.",
+        "Itamar Golan, from zero experience to an Ironman 70.3.",
         "Avraham Eaton, training for his first full Ironman around work and studies.",
-        "Yanai Dado, first Half Ironman, biggest gains in swimming and cycling.",
-        "Itamar Roginsky, 19, Half Ironman trainee with no prior triathlon experience.",
+        "Yanai Dado, first Ironman 70.3, biggest gains in swimming and cycling.",
+        "Itamar Roginsky, 19, Ironman 70.3 trainee with no prior triathlon experience.",
       ],
       faq: [
         {
@@ -192,7 +192,7 @@ export const SERVICE_PAGES: Record<ServiceSlug, Record<Locale, ServiceCopy>> = {
         "ABSA Cape Epic and 4Islands Epic. I've lived the back-to-back days, the recovery between stages and the race plan that has to change mid-race. That experience goes into your plan.",
       athletes: [
         "Helen Moreh, competitive MTB rider, 53: a better base and more confidence in her abilities.",
-        "Alon Menashe, Epic Israel, and a Half Ironman between Epics.",
+        "Alon Menashe, Epic Israel, and an Ironman 70.3 between Epics.",
         "Shlomi Erezoni, coached for two years toward the Epic Israel races.",
         "Luba Berenstein became a competitive cyclist at 46. Training targeted to each race's effort changed her riding completely.",
       ],

@@ -163,7 +163,7 @@
       "COPENHAGEN IRONMAN",
       "FRANKFURT IRONMAN",
       "AUSTRIA IRONMAN",
-      "ISRAMAN HALF IRONMAN"
+      "ISRAMAN 70.3"
     ],
     "testimonials": {
       "eyebrow": "",
@@ -172,13 +172,19 @@
         {
           "name": "Jenia Lisitsin",
           "title": "Triathlete, on the way to a full Ironman",
-          "description": "Shahar, I wanted to say thank you and give you credit for the journey we've been on together.\n\nWhen I started training with you, I came in with herniated discs in my lower back and could barely run 2 km without pain. Today, thanks to your guidance, professionalism and tailored training, I'm in a completely different place: I finished an Olympic-distance triathlon, I run long distances pain-free, and I'm now training for a Half Ironman at Kinneret.\n\nOn top of that, in the last two months I cut a full five minutes off my 10 km time, while running is only one part of a triathlon plan that also includes swimming and cycling.\n\nFor me, this is amazing progress that I never took for granted. I want you to know how much I appreciate your work, your professionalism and the way you keep moving me forward.\n\nThank you for everything, Shahar!",
+          "description": "Shahar, I wanted to say thank you and give you credit for the journey we've been on together.\n\nWhen I started training with you, I came in with herniated discs in my lower back and could barely run 2 km without pain. Today, thanks to your guidance, professionalism and tailored training, I'm in a completely different place: I finished an Olympic-distance triathlon, I run long distances pain-free, and I'm now training for an Ironman 70.3.\n\nOn top of that, in the last two months I cut a full five minutes off my 10 km time, while running is only one part of a triathlon plan that also includes swimming and cycling.\n\nFor me, this is amazing progress that I never took for granted. I want you to know how much I appreciate your work, your professionalism and the way you keep moving me forward.\n\nThank you for everything, Shahar!",
           "src": "/jenia.jpeg"
+        },
+        {
+          "name": "Yoav Quittner",
+          "title": "Triathlete, 4× Ironman 70.3 and a full Ironman",
+          "description": "Even though I've already done four Ironman 70.3 races and one full Ironman, this time I decided to train in a structured way. I started working with Shahar on a precise plan built specifically around my lifestyle. I feel full of motivation and gradually stronger, physically and mentally, and most importantly, I'm enjoying the journey and the coaching.",
+          "src": "/yoav.jpeg"
         },
         {
           "name": "Itamar Golan",
           "title": "Triathlete",
-          "description": "Shahar is an amazing coach!\nHe guided me from zero experience to completing a Half Ironman, and now continues to train me with a full strength program alongside mountain bike workouts.\nA true professional with a personal approach, always available for any question — simply a great guy!\nHighly recommended!",
+          "description": "Shahar is an amazing coach!\nHe guided me from zero experience to completing an Ironman 70.3, and now continues to train me with a full strength program alongside mountain bike workouts.\nA true professional with a personal approach, always available for any question — simply a great guy!\nHighly recommended!",
           "src": "https://ik.imagekit.io/seandahan/Shahar%20Images/itamar.jpeg?updatedAt=1761330927337"
         },
         {
@@ -190,7 +196,7 @@
         {
           "name": "Alon Menashe",
           "title": "Training for Epic Israel",
-          "description": "Shahar guided me in preparation for the Epic Israel race with personal technical off-road training sessions that significantly improved my confidence and control on the bike. Between one Epic race and the next, Shahar also coached me for a Half Ironman – in a smart, precise, and effective way that balanced the training load with a demanding job, while demonstrating deep understanding of both the physiological and nutritional aspects.\nShahar is a professional, thorough, attentive, and caring coach – and his added value is felt at every stage of the journey.",
+          "description": "Shahar guided me in preparation for the Epic Israel race with personal technical off-road training sessions that significantly improved my confidence and control on the bike. Between one Epic race and the next, Shahar also coached me for an Ironman 70.3 – in a smart, precise, and effective way that balanced the training load with a demanding job, while demonstrating deep understanding of both the physiological and nutritional aspects.\nShahar is a professional, thorough, attentive, and caring coach – and his added value is felt at every stage of the journey.",
           "src": "https://ik.imagekit.io/seandahan/Shahar%20Images/alon.jpeg?updatedAt=1761423235520"
         },
         {
@@ -213,13 +219,13 @@
         },
         {
           "name": "Yanai Dado",
-          "title": "Training for my first Half IM",
+          "title": "Training for my first Ironman 70.3",
           "description": "The training program is fully personalized according to my schedule and syncs seamlessly with my watch. The workouts helped me a lot — especially in cycling and swimming, where I had no previous experience and saw the biggest improvements."
         },
         {
           "name": "Itamar Roginsky",
-          "title": "Half Ironman Trainee",
-          "description": "I am Itamar, a 19-year-old half-ironman trainee.\nI got into the triathlon without any experience and thanks to Shahar I see a significant improvement and train systematically without burdening me and leading to suggestions.\nI highly recommend Shahar, a wonderful trainer with a personal and warm relationship to athletes."
+          "title": "Ironman 70.3 Trainee",
+          "description": "I am Itamar, a 19-year-old Ironman 70.3 trainee.\nI got into the triathlon without any experience and thanks to Shahar I see a significant improvement and train systematically without burdening me and leading to suggestions.\nI highly recommend Shahar, a wonderful trainer with a personal and warm relationship to athletes."
         }
       ]
     },

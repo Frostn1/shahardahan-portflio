@@ -256,7 +256,7 @@ export const coachingTerms: LegalDoc = {
       heading: "מהות השירות",
       items: [
         "השירות הוא אימון אישי, הכוונה וליווי בתחומי הסיבולת, הכושר והביצועים (טריאתלון, ריצה, רכיבת כביש ואופני שטח), לרבות בניית תוכניות ב-TrainingPeaks ומעקב שוטף.",
-        "השירות אינו טיפול רפואי, אינו פיזיותרפיה ואינו אבחון רפואי. המאמן הוא מאמן מוסמך — לא רופא, לא פיזיותרפיסט ולא איש מקצוע רפואי — וההנחיות הן הכוונת כושר וסיבולת כללית בלבד.",
+        "השירות אינו טיפול רפואי, אינו פיזיותרפיה ואינו אבחון רפואי. המאמן הוא מאמן סיבולת — לא רופא, לא פיזיותרפיסט ולא איש מקצוע רפואי — וההנחיות הן הכוונת כושר וסיבולת כללית בלבד.",
       ],
     },
     {
@@ -334,7 +334,7 @@ export const coachingTermsEn: LegalDoc = {
       heading: "The service",
       items: [
         "The service is personal coaching, guidance and support in endurance, fitness and performance (triathlon, running, road cycling and mountain biking), including building plans in TrainingPeaks and ongoing follow-up.",
-        "The service is not medical treatment, physiotherapy or medical diagnosis. The coach is a certified coach, not a doctor, physiotherapist or medical professional, and the guidance is general fitness and endurance guidance only.",
+        "The service is not medical treatment, physiotherapy or medical diagnosis. The coach is an endurance coach, not a doctor, physiotherapist or medical professional, and the guidance is general fitness and endurance guidance only.",
       ],
     },
     {

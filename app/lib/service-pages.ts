@@ -293,7 +293,7 @@ export const SERVICE_PAGES: Record<ServiceSlug, Record<Locale, ServiceCopy>> = {
         "Daily text support and race strategy.",
       ],
       why:
-        "7 Ironman bike legs, including Copenhagen, Frankfurt, Austria, plus four years of full-time coaching. The plan is built from what works out on the road, not a template.",
+        "7 Ironman bike legs, including Copenhagen, Frankfurt, Austria, plus almost 10 years of coaching. The plan is built from what works out on the road, not a template.",
       athletes: [
         "Luba Berenstein became a competitive cyclist at 46. Training targeted to each race's effort changed her riding completely.",
         "Avi, cyclist: \"I really love the workouts you build. Great ride today!\"",
@@ -337,7 +337,7 @@ export const SERVICE_PAGES: Record<ServiceSlug, Record<Locale, ServiceCopy>> = {
         "ליווי יומי בוואטסאפ ואסטרטגיית תחרות.",
       ],
       why:
-        "7 קטעי אופניים באיש ברזל ביניהם קופנהגן, פרנקפורט, אוסטריה, וארבע שנים של אימון במשרה מלאה. התוכנית נבנית ממה שעובד על הכביש, לא מתבנית.",
+        "7 קטעי אופניים באיש ברזל ביניהם קופנהגן, פרנקפורט, אוסטריה, וכמעט 10 שנות אימון. התוכנית נבנית ממה שעובד על הכביש, לא מתבנית.",
       athletes: [
         "לובה ברנשטיין הפכה לרוכבת תחרותית בגיל 46. אימונים שמכוונים לאופי המאמץ בכל תחרות שינו את הרכיבה שלה מהקצה אל הקצה.",
         "אבי, רוכב: \"אני מאוד אוהב את האימונים שאתה בונה. היה אחלה אימון!\"",
